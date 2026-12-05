@@ -1,9 +1,12 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder
+import builtins
 
 
-def preprocess_data():
+def preprocess_data(verbose=False):
+
+    print = builtins.print if verbose else lambda *args, **kwargs: None
 
     # Load the original dataset
     df = pd.read_csv("data/paysim_dataset.csv")
@@ -163,8 +166,6 @@ def preprocess_data():
 
     return X_train, X_val, X_test, y_train, y_val, y_test
 
-
 if __name__ == "__main__":
-    preprocess_data()
-
+    preprocess_data(verbose=True)
 

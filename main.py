@@ -1,7 +1,7 @@
 from src.preprocessing import preprocess_data
 from src.resampling import oversample_data, undersample_data
 
-X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data()
+X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(verbose=False)
 
 print("\n#============ ORIGINAL TRAINING DATA ============#\n")
 
