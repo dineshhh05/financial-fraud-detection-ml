@@ -47,6 +47,11 @@ isFraud
 Name: proportion, dtype: float64
 
 Duplicate records:
+
+
+
+
+
 0
 
 Transaction types:
@@ -92,9 +97,25 @@ Unique fraud labels:
 Unique flagged fraud labels:
 [0 1]
 
+Missing values per column:
+step              0
+type              0
+amount            0
+nameOrig          0
+oldbalanceOrg     0
+newbalanceOrig    0
+nameDest          0
+oldbalanceDest    0
+newbalanceDest    0
+isFraud           0
+isFlaggedFraud    0
+dtype: int64
+
+Total missing values:
+0
+
 First 1,048,575 records:
 isFraud
 0    1047433
 1       1142
 Name: count, dtype: int64
-((.venv) ) sd@MacBookAir financial-fraud-detection-ml % 

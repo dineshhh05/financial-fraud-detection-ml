@@ -56,6 +56,12 @@ print(df["isFraud"].unique())
 print("\nUnique flagged fraud labels:")
 print(df["isFlaggedFraud"].unique())
 
+print("\nMissing values per column:")
+print(df.isnull().sum())
+
+print("\nTotal missing values:")
+print(df.isnull().sum().sum())
+
 #Excel's limit verification
 print("\nFirst 1,048,575 records:")
 print(df.head(1048575)["isFraud"].value_counts())
