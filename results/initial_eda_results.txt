@@ -47,11 +47,6 @@ isFraud
 Name: proportion, dtype: float64
 
 Duplicate records:
-
-
-
-
-
 0
 
 Transaction types:
