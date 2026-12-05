@@ -3,6 +3,9 @@ import pandas as pd
 # Load the dataset
 df = pd.read_csv("data/paysim_dataset.csv")
 
+print ("\n\n#============ ED ANALYSIS ============#\n")
+
+
 # Display the first five records
 print("\nFirst five records:")
 print(df.head())
