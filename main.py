@@ -59,20 +59,6 @@ print("\nSampling ratio:")
 print(y_under.value_counts()[1] / y_under.value_counts()[0])
 
 
-# Verifying that the validation and testing datasets have not been altered
-# print("\n#============ VALIDATION AND TESTING ============#\n")
-
-# print("Validation class distribution:")
-# print(y_val.value_counts())
-# print("Validation shape:", X_val.shape)
-
-# print("\nTesting class distribution:")
-# print(y_test.value_counts())
-# print("Testing shape:", X_test.shape)
-
-
-
-
 # LOGISTIC REGRESSION - ORIGINAL DATA
 print("\n#============ LOGISTIC REGRESSION - ORIGINAL DATA ============#\n")
 
@@ -113,30 +99,6 @@ print("\nClassification threshold tuning:")
 threshold_under, f1_under = tune_threshold(
     lr_under, X_val, y_val
 )
-
-
-# LOGISTIC REGRESSION SUMMARY
-print("\n#============ LOGISTIC REGRESSION SUMMARY ============#\n")
-
-print("Original data:")
-print("Best C:", best_C_original)
-print("Validation AP:", round(best_AP_original, 6))
-print("Best threshold:", round(threshold_original, 6))
-print("Validation F1:", round(f1_original, 6))
-
-print("\nOversampled data:")
-print("Best C:", best_C_over)
-print("Validation AP:", round(best_AP_over, 6))
-print("Best threshold:", round(threshold_over, 6))
-print("Validation F1:", round(f1_over, 6))
-
-print("\nUndersampled data:")
-print("Best C:", best_C_under)
-print("Validation AP:", round(best_AP_under, 6))
-print("Best threshold:", round(threshold_under, 6))
-print("Validation F1:", round(f1_under, 6))
-
-
 
 # DECISION TREE - ORIGINAL DATA
 print("\n#============ DECISION TREE - ORIGINAL DATA ============#\n")
@@ -201,30 +163,9 @@ dt_under_best_threshold, dt_under_best_f1 = tune_threshold(
     dt_under_best_model, X_val, y_val
 )
 
-
-# DECISION TREE SUMMARY
-print("\n#============ DECISION TREE SUMMARY ============#\n")
-
-print("Original data:")
-print("Best hyperparameters:", dt_original_best_params)
-print("Validation AP:", round(dt_original_best_ap, 6))
-print("Best threshold:", round(dt_original_best_threshold, 6))
-print("Optimized validation F1:", round(dt_original_best_f1, 6))
-print("Training time:", round(dt_original_best_time, 6))
-
-print("\nOversampled data:")
-print("Best hyperparameters:", dt_over_best_params)
-print("Validation AP:", round(dt_over_best_ap, 6))
-print("Best threshold:", round(dt_over_best_threshold, 6))
-print("Optimized validation F1:", round(dt_over_best_f1, 6))
-print("Training time:", round(dt_over_best_time, 6))
-
-print("\nUndersampled data:")
-print("Best hyperparameters:", dt_under_best_params)
-print("Validation AP:", round(dt_under_best_ap, 6))
-print("Best threshold:", round(dt_under_best_threshold, 6))
-print("Optimized validation F1:", round(dt_under_best_f1, 6))
-print("Training time:", round(dt_under_best_time, 6))
+print("\n#================================================#\n")
+print("\n#============ FINAL MODEL EVALUATION ============#\n")
+print("\n#================================================#\n")
 
 
 # FINAL MODEL EVALUATION
@@ -240,10 +181,9 @@ models = [
 
 evaluation_results = []
 
-for model_name, scenario, model, optimized_threshold in models:
+os.makedirs("results/predictions", exist_ok=True)
 
-    # Save raw predictions for visualizations
-    os.makedirs("results/predictions", exist_ok=True)
+for model_name, scenario, model, optimized_threshold in models:
 
     y_prob = model.predict_proba(X_test)[:, 1]
 
@@ -267,11 +207,11 @@ for model_name, scenario, model, optimized_threshold in models:
 
     for threshold_type, threshold in thresholds:
 
-        print("\n" + "=" * 60)
+        print("\n" + "#" + "=" * 60 + "#")
         print("Model:", model_name)
         print("Scenario:", scenario)
         print("Threshold Type:", threshold_type)
-        print("=" * 60)
+        print("#" + "=" * 60 + "#")
 
         result = evaluate_model(
             model, X_test, y_test, threshold
@@ -293,9 +233,6 @@ print("FINAL EVALUATION RESULTS")
 print("=" * 60)
 
 print(evaluation_df.to_string(index=False))
-
-# Save results
-os.makedirs("results", exist_ok=True)
 
 evaluation_df.to_csv(
     "results/final_evaluation.csv",
