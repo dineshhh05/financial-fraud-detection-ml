@@ -5,6 +5,11 @@ from src.threshold import tune_threshold
 from src.logistic_regression import tune_logistic_regression
 from src.decision_tree import tune_decision_tree
 
+from src.evaluation import evaluate_model
+import pandas as pd
+import os
+
+
 X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(verbose=False)
 
 print("\n#============ ORIGINAL TRAINING DATA ============#\n")
@@ -220,3 +225,63 @@ print("Validation AP:", round(dt_under_best_ap, 6))
 print("Best threshold:", round(dt_under_best_threshold, 6))
 print("Optimized validation F1:", round(dt_under_best_f1, 6))
 print("Training time:", round(dt_under_best_time, 6))
+
+
+# FINAL MODEL EVALUATION
+
+models = [
+    ("Logistic Regression", "Original", lr_original, threshold_original),
+    ("Logistic Regression", "Oversampled", lr_over, threshold_over),
+    ("Logistic Regression", "Undersampled", lr_under, threshold_under),
+    ("Decision Tree", "Original", dt_original_best_model, dt_original_best_threshold),
+    ("Decision Tree", "Oversampled", dt_over_best_model, dt_over_best_threshold),
+    ("Decision Tree", "Undersampled", dt_under_best_model, dt_under_best_threshold)
+]
+
+evaluation_results = []
+
+for model_name, scenario, model, optimized_threshold in models:
+
+    thresholds = [
+        ("Default", 0.5),
+        ("Optimized", optimized_threshold)
+    ]
+
+    for threshold_type, threshold in thresholds:
+
+        print("\n" + "=" * 60)
+        print("Model:", model_name)
+        print("Scenario:", scenario)
+        print("Threshold Type:", threshold_type)
+        print("=" * 60)
+
+        result = evaluate_model(
+            model, X_test, y_test, threshold
+        )
+
+        evaluation_results.append({
+            "model": model_name,
+            "scenario": scenario,
+            "threshold_type": threshold_type,
+            **result
+        })
+
+# Convert evaluation results into a DataFrame
+evaluation_df = pd.DataFrame(evaluation_results)
+
+# Display final comparison table
+print("\n" + "=" * 60)
+print("FINAL EVALUATION RESULTS")
+print("=" * 60)
+
+print(evaluation_df.to_string(index=False))
+
+# Save results
+os.makedirs("results", exist_ok=True)
+
+evaluation_df.to_csv(
+    "results/final_evaluation.csv",
+    index=False
+)
+
+print("\nEvaluation results saved successfully.")
