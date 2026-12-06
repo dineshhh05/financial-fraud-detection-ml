@@ -1,6 +1,8 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
+from sklearn.metrics import roc_curve, auc
+from sklearn.metrics import precision_recall_curve, average_precision_score
 import os
 
 # Load final evaluation results
@@ -71,3 +73,50 @@ print("Confusion matrices saved successfully!")
 
 
 
+# ============ ROC CURVES ============ #
+
+plt.figure(figsize=(10, 8))
+
+for model in df["model"].unique():
+    for scenario in ["Original", "Oversampled", "Undersampled"]:
+
+        filename = model.replace(" ", "_") + "_" + scenario
+        predictions = pd.read_csv(
+            f"results/predictions/{filename}.csv"
+        )
+
+        y_true = predictions["y_true"]
+        y_prob = predictions["y_prob"]
+
+        # Calculate ROC curve
+        fpr, tpr, thresholds = roc_curve(y_true, y_prob)
+
+        # Calculate area under the curve
+        roc_auc = auc(fpr, tpr)
+
+        plt.plot(
+            fpr, tpr,
+            label=f"{model} - {scenario} (AUC = {roc_auc:.4f})"
+        )
+
+
+# Random classifier baseline
+plt.plot([0, 1], [0, 1], linestyle="--", color="gray",
+         label="Random Classifier")
+
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+plt.title("ROC Curves - Model Comparison")
+plt.legend(loc="lower right")
+plt.grid(alpha=0.3)
+plt.tight_layout()
+
+plt.savefig(
+    "results/visualizations/roc_curves.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
+
+print("ROC curves saved successfully!")
