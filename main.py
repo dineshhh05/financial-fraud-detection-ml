@@ -3,6 +3,9 @@ from src.resampling import oversample_data, undersample_data
 from src.logistic_regression import tune_logistic_regression
 from src.threshold import tune_threshold
 
+# Importing the decison tree model
+from src.decision_tree import tune_decision_tree
+
 X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(verbose=False)
 
 print("\n#============ ORIGINAL TRAINING DATA ============#\n")
@@ -129,3 +132,51 @@ print("Best C:", best_C_under)
 print("Validation AP:", round(best_AP_under, 6))
 print("Best threshold:", round(threshold_under, 6))
 print("Validation F1:", round(f1_under, 6))
+
+# DECISION TREE
+
+print("\n#============ DECISION TREE ============#\n")
+
+print("\n#=== DECISION TREE: ORIGINAL DATA\n")
+(
+    dt_original_best_model,
+    dt_original_best_params,
+    dt_original_best_f1,
+    dt_original_best_time,
+    dt_original_tuning_results
+) = tune_decision_tree(
+    X_train,
+    y_train,
+    X_val,
+    y_val
+)
+
+print("\n#=== DECISION TREE: OVERSAMPLED DATA\n")
+
+(
+    dt_over_best_model,
+    dt_over_best_params,
+    dt_over_best_f1,
+    dt_over_best_time,
+    dt_over_tuning_results
+) = tune_decision_tree(
+    X_over,
+    y_over,
+    X_val,
+    y_val
+)
+
+print("\n#=== DECISION TREE: UNDERSAMPLED DATA\n")
+
+(
+    dt_under_best_model,
+    dt_under_best_params,
+    dt_under_best_f1,
+    dt_under_best_time,
+    dt_under_tuning_results
+) = tune_decision_tree(
+    X_under,
+    y_under,
+    X_val,
+    y_val
+)
