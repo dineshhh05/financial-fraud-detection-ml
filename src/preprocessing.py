@@ -4,12 +4,12 @@ from sklearn.preprocessing import OneHotEncoder
 import builtins
 
 
-def preprocess_data(verbose=False):
+def preprocess_data(verbose=False, nrows=None):
 
     print = builtins.print if verbose else lambda *args, **kwargs: None
 
     # Load the original dataset
-    df = pd.read_csv("data/paysim_dataset.csv")
+    df = pd.read_csv("data/paysim_dataset.csv", nrows=nrows)
 
     print("Original dataset shape:")
     print(df.shape)

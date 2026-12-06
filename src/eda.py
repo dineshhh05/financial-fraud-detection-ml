@@ -1,7 +1,7 @@
 import pandas as pd
 
 # Load the dataset
-df = pd.read_csv("data/paysim_dataset.csv")
+df = pd.read_csv("data/paysim_dataset.csv", nrows=1_048_575)
 
 print ("\n\n#============ ED ANALYSIS ============#\n")
 
@@ -66,5 +66,5 @@ print("\nTotal missing values:")
 print(df.isnull().sum().sum())
 
 #Excel's limit verification
-print("\nFirst 1,048,575 records:")
-print(df.head(1048575)["isFraud"].value_counts())
+# print("\nFirst 1,048,575 records:")
+# print(df.head(1048575)["isFraud"].value_counts())

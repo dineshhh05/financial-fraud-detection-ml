@@ -1,3 +1,4 @@
+python -u main.py | tee results/final_evaluation_results.txt
 
 #============ ORIGINAL TRAINING DATA ============#
 
