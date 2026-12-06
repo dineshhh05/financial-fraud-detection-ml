@@ -242,6 +242,24 @@ evaluation_results = []
 
 for model_name, scenario, model, optimized_threshold in models:
 
+    # Save raw predictions for visualizations
+    os.makedirs("results/predictions", exist_ok=True)
+
+    y_prob = model.predict_proba(X_test)[:, 1]
+
+    predictions_df = pd.DataFrame({
+        "y_true": y_test.to_numpy(),
+        "y_prob": y_prob,
+        "y_pred_default": (y_prob >= 0.5).astype(int),
+        "y_pred_optimized": (y_prob >= optimized_threshold).astype(int)
+    })
+
+    filename = model_name.replace(" ", "_") + "_" + scenario
+    predictions_df.to_csv(
+        f"results/predictions/{filename}.csv",
+        index=False
+    )
+
     thresholds = [
         ("Default", 0.5),
         ("Optimized", optimized_threshold)
@@ -285,3 +303,5 @@ evaluation_df.to_csv(
 )
 
 print("\nEvaluation results saved successfully.")
+
+
