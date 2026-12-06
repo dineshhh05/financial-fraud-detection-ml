@@ -1,5 +1,7 @@
 from src.preprocessing import preprocess_data
 from src.resampling import oversample_data, undersample_data
+from src.logistic_regression import tune_logistic_regression
+from src.threshold import tune_threshold
 
 X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(verbose=False)
 
@@ -61,3 +63,69 @@ print("Validation shape:", X_val.shape)
 print("\nTesting class distribution:")
 print(y_test.value_counts())
 print("Testing shape:", X_test.shape)
+
+
+
+
+# LOGISTIC REGRESSION - ORIGINAL DATA
+print("\n#============ LOGISTIC REGRESSION - ORIGINAL DATA ============#\n")
+
+print("Hyperparameter tuning:")
+lr_original, best_C_original, best_AP_original = tune_logistic_regression(
+    X_train, y_train, X_val, y_val
+)
+
+print("\nClassification threshold tuning:")
+threshold_original, f1_original = tune_threshold(
+    lr_original, X_val, y_val
+)
+
+
+# LOGISTIC REGRESSION - OVERSAMPLED DATA
+print("\n#============ LOGISTIC REGRESSION - OVERSAMPLED DATA ============#\n")
+
+print("Hyperparameter tuning:")
+lr_over, best_C_over, best_AP_over = tune_logistic_regression(
+    X_over, y_over, X_val, y_val
+)
+
+print("\nClassification threshold tuning:")
+threshold_over, f1_over = tune_threshold(
+    lr_over, X_val, y_val
+)
+
+
+# LOGISTIC REGRESSION - UNDERSAMPLED DATA
+print("\n#============ LOGISTIC REGRESSION - UNDERSAMPLED DATA ============#\n")
+
+print("Hyperparameter tuning:")
+lr_under, best_C_under, best_AP_under = tune_logistic_regression(
+    X_under, y_under, X_val, y_val
+)
+
+print("\nClassification threshold tuning:")
+threshold_under, f1_under = tune_threshold(
+    lr_under, X_val, y_val
+)
+
+
+# LOGISTIC REGRESSION SUMMARY
+print("\n#============ LOGISTIC REGRESSION SUMMARY ============#\n")
+
+print("Original data:")
+print("Best C:", best_C_original)
+print("Validation AP:", round(best_AP_original, 6))
+print("Best threshold:", round(threshold_original, 6))
+print("Validation F1:", round(f1_original, 6))
+
+print("\nOversampled data:")
+print("Best C:", best_C_over)
+print("Validation AP:", round(best_AP_over, 6))
+print("Best threshold:", round(threshold_over, 6))
+print("Validation F1:", round(f1_over, 6))
+
+print("\nUndersampled data:")
+print("Best C:", best_C_under)
+print("Validation AP:", round(best_AP_under, 6))
+print("Best threshold:", round(threshold_under, 6))
+print("Validation F1:", round(f1_under, 6))
