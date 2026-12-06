@@ -120,3 +120,58 @@ plt.savefig(
 plt.close()
 
 print("ROC curves saved successfully!")
+
+
+
+# ============ PRECISION-RECALL CURVES ============ #
+
+plt.figure(figsize=(10, 8))
+
+for model in df["model"].unique():
+    for scenario in ["Original", "Oversampled", "Undersampled"]:
+        filename = model.replace(" ", "_") + "_" + scenario
+
+        predictions = pd.read_csv(
+            f"results/predictions/{filename}.csv"
+        )
+
+        y_true = predictions["y_true"]
+        y_prob = predictions["y_prob"]
+
+        # Calculate precision-recall curve
+        precision, recall, thresholds = precision_recall_curve(
+            y_true, y_prob
+        )
+
+        # Calculate average precision
+        ap = average_precision_score(y_true, y_prob)
+
+        plt.plot(
+            recall, precision,
+            label=f"{model} - {scenario} (AP = {ap:.4f})"
+        )
+
+# Random classifier baseline
+baseline = y_true.mean()
+
+plt.axhline(
+    y=baseline,
+    linestyle="--",
+    color="gray",
+    label=f"Random Classifier (AP = {baseline:.4f})"
+)
+
+plt.xlabel("Recall")
+plt.ylabel("Precision")
+plt.title("Precision-Recall Curves - Model Comparison")
+plt.legend(loc="upper right")
+plt.grid(alpha=0.3)
+plt.tight_layout()
+
+plt.savefig(
+    "results/visualizations/precision_recall_curves.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+plt.close()
+print("Precision-recall curves saved successfully!")
