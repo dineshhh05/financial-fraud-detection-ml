@@ -1,5 +1,5 @@
 from sklearn.tree import DecisionTreeClassifier
-from sklearn.metrics import f1_score
+from sklearn.metrics import average_precision_score, f1_score
 import time
 
 def train_decision_tree(X_train, y_train, max_depth, min_samples_leaf):
@@ -28,7 +28,7 @@ def tune_decision_tree(X_train, y_train, X_val, y_val):
     leaf_sizes = [1, 5, 20]
 
     best_model = None
-    best_f1 = -1
+    best_ap = -1
     best_params = None
     best_training_time = 0
 
@@ -46,17 +46,21 @@ def tune_decision_tree(X_train, y_train, X_val, y_val):
                 leaf_size
             )
 
-            # Predict using the default threshold of 0.5
+            # Predict fraud probabilities
             y_prob = model.predict_proba(X_val)[:, 1]
-            y_pred = (y_prob >= 0.5).astype(int)
 
-            # Calculate validation F1-score
+            # Calculate validation Average Precision
+            val_ap = average_precision_score(y_val, y_prob)
+
+            # Calculate F1 at the default threshold
+            y_pred = (y_prob >= 0.5).astype(int)
             val_f1 = f1_score(y_val, y_pred, zero_division=0)
 
             # Store experimental results
             results.append({
                 "max_depth": depth,
                 "min_samples_leaf": leaf_size,
+                "validation_ap": val_ap,
                 "validation_f1": val_f1,
                 "training_time": training_time
             })
@@ -64,14 +68,15 @@ def tune_decision_tree(X_train, y_train, X_val, y_val):
             print(
                 f"Depth: {depth} | "
                 f"Leaf size: {leaf_size} | "
+                f"Validation AP: {val_ap:.6f} | "
                 f"Validation F1: {val_f1:.6f} | "
                 f"Training time: {training_time:.2f}s"
             )
 
-            # Retain the best-performing model
-            if val_f1 > best_f1:
+            # Retain the model with the highest AP
+            if val_ap > best_ap:
 
-                best_f1 = val_f1
+                best_ap = val_ap
                 best_model = model
 
                 best_params = {
@@ -83,7 +88,7 @@ def tune_decision_tree(X_train, y_train, X_val, y_val):
 
     # Display the best configuration
     print("\nBest hyperparameters:", best_params)
-    print("Best validation F1:", best_f1)
+    print("Best validation AP:", best_ap)
     print("Best model training time:", best_training_time)
 
-    return best_model, best_params, best_f1, best_training_time, results
+    return best_model, best_params, best_ap, best_training_time, results

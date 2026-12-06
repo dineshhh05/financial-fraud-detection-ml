@@ -1,0 +1,224 @@
+((.venv) ) sd@MacBookAir financial-fraud-detection-ml % python main.py
+
+#============ ORIGINAL TRAINING DATA ============#
+
+Class distribution:
+isFraud
+0    3812644
+1       4928
+Name: count, dtype: int64
+
+Class distribution (%):
+isFraud
+0    99.870913
+1     0.129087
+Name: proportion, dtype: float64
+
+Dataset shape:
+(3817572, 7)
+
+#============ AFTER OVERSAMPLING ============#
+
+Class distribution:
+isFraud
+0    3812644
+1     381264
+Name: count, dtype: int64
+
+Class distribution (%):
+isFraud
+0    90.9091
+1     9.0909
+Name: proportion, dtype: float64
+
+Dataset shape:
+(4193908, 7)
+
+Sampling ratio:
+0.09999989508592987
+
+#============ AFTER UNDERSAMPLING ============#
+
+Class distribution:
+isFraud
+0    49280
+1     4928
+Name: count, dtype: int64
+
+Class distribution (%):
+isFraud
+0    90.909091
+1     9.090909
+Name: proportion, dtype: float64
+
+Dataset shape:
+(54208, 7)
+
+Sampling ratio:
+0.1
+
+#============ LOGISTIC REGRESSION - ORIGINAL DATA ============#
+
+Hyperparameter tuning:
+C = 0.01, Validation AP = 0.023438
+C = 0.1, Validation AP = 0.023024
+C = 1.0, Validation AP = 0.022956
+C = 10.0, Validation AP = 0.022949
+
+Best C: 0.01
+Best validation AP: 0.023438167758940424
+
+Classification threshold tuning:
+
+Best threshold: 0.0292917173568627
+Best validation F1 score: 0.08140610541079067
+
+#============ LOGISTIC REGRESSION - OVERSAMPLED DATA ============#
+
+Hyperparameter tuning:
+C = 0.01, Validation AP = 0.020589
+C = 0.1, Validation AP = 0.020569
+C = 1.0, Validation AP = 0.020597
+C = 10.0, Validation AP = 0.020601
+
+Best C: 10.0
+Best validation AP: 0.020601259929460294
+
+Classification threshold tuning:
+
+Best threshold: 0.5983149675075308
+Best validation F1 score: 0.06750966660338809
+
+#============ LOGISTIC REGRESSION - UNDERSAMPLED DATA ============#
+
+Hyperparameter tuning:
+C = 0.01, Validation AP = 0.021108
+C = 0.1, Validation AP = 0.020665
+C = 1.0, Validation AP = 0.020593
+C = 10.0, Validation AP = 0.020587
+
+Best C: 0.01
+Best validation AP: 0.021108078522119836
+
+Classification threshold tuning:
+
+Best threshold: 0.5679891602822515
+Best validation F1 score: 0.06786643535667074
+
+#============ LOGISTIC REGRESSION SUMMARY ============#
+
+Original data:
+Best C: 0.01
+Validation AP: 0.023438
+Best threshold: 0.029292
+Validation F1: 0.081406
+
+Oversampled data:
+Best C: 10.0
+Validation AP: 0.020601
+Best threshold: 0.598315
+Validation F1: 0.06751
+
+Undersampled data:
+Best C: 0.01
+Validation AP: 0.021108
+Best threshold: 0.567989
+Validation F1: 0.067866
+
+#============ DECISION TREE - ORIGINAL DATA ============#
+
+Hyperparameter tuning:
+Depth: 5 | Leaf size: 1 | Validation AP: 0.204658 | Validation F1: 0.301343 | Training time: 4.46s
+Depth: 5 | Leaf size: 5 | Validation AP: 0.204655 | Validation F1: 0.301193 | Training time: 4.42s
+Depth: 5 | Leaf size: 20 | Validation AP: 0.211442 | Validation F1: 0.300348 | Training time: 4.36s
+Depth: 10 | Leaf size: 1 | Validation AP: 0.288742 | Validation F1: 0.358252 | Training time: 6.98s
+Depth: 10 | Leaf size: 5 | Validation AP: 0.297782 | Validation F1: 0.357212 | Training time: 7.33s
+Depth: 10 | Leaf size: 20 | Validation AP: 0.319721 | Validation F1: 0.359270 | Training time: 7.24s
+Depth: 15 | Leaf size: 1 | Validation AP: 0.334556 | Validation F1: 0.458101 | Training time: 8.80s
+Depth: 15 | Leaf size: 5 | Validation AP: 0.383423 | Validation F1: 0.455507 | Training time: 9.06s
+Depth: 15 | Leaf size: 20 | Validation AP: 0.390111 | Validation F1: 0.407614 | Training time: 8.97s
+Depth: 20 | Leaf size: 1 | Validation AP: 0.297272 | Validation F1: 0.492743 | Training time: 10.46s
+Depth: 20 | Leaf size: 5 | Validation AP: 0.407300 | Validation F1: 0.498753 | Training time: 10.15s
+Depth: 20 | Leaf size: 20 | Validation AP: 0.402812 | Validation F1: 0.422161 | Training time: 10.20s
+
+Best hyperparameters: {'max_depth': 20, 'min_samples_leaf': 5}
+Best validation AP: 0.4073004662782974
+Best model training time: 10.149663708987646
+
+Classification threshold tuning:
+
+Best threshold: 0.5
+Best validation F1 score: 0.4987531171636712
+
+#============ DECISION TREE - OVERSAMPLED DATA ============#
+
+Hyperparameter tuning:
+Depth: 5 | Leaf size: 1 | Validation AP: 0.223538 | Validation F1: 0.119151 | Training time: 4.12s
+Depth: 5 | Leaf size: 5 | Validation AP: 0.223538 | Validation F1: 0.119151 | Training time: 3.96s
+Depth: 5 | Leaf size: 20 | Validation AP: 0.223538 | Validation F1: 0.119151 | Training time: 4.09s
+Depth: 10 | Leaf size: 1 | Validation AP: 0.343421 | Validation F1: 0.118919 | Training time: 6.05s
+Depth: 10 | Leaf size: 5 | Validation AP: 0.342467 | Validation F1: 0.118734 | Training time: 5.96s
+Depth: 10 | Leaf size: 20 | Validation AP: 0.345233 | Validation F1: 0.120981 | Training time: 6.08s
+Depth: 15 | Leaf size: 1 | Validation AP: 0.336579 | Validation F1: 0.186484 | Training time: 7.56s
+Depth: 15 | Leaf size: 5 | Validation AP: 0.352189 | Validation F1: 0.191084 | Training time: 7.61s
+Depth: 15 | Leaf size: 20 | Validation AP: 0.369917 | Validation F1: 0.192474 | Training time: 7.35s
+Depth: 20 | Leaf size: 1 | Validation AP: 0.251185 | Validation F1: 0.262192 | Training time: 8.65s
+Depth: 20 | Leaf size: 5 | Validation AP: 0.294550 | Validation F1: 0.274745 | Training time: 8.54s
+Depth: 20 | Leaf size: 20 | Validation AP: 0.333995 | Validation F1: 0.246133 | Training time: 8.20s
+
+Best hyperparameters: {'max_depth': 15, 'min_samples_leaf': 20}
+Best validation AP: 0.3699169022338979
+Best model training time: 7.347332083969377
+
+Classification threshold tuning:
+
+Best threshold: 0.9722222222222222
+Best validation F1 score: 0.49710982654314073
+
+#============ DECISION TREE - UNDERSAMPLED DATA ============#
+
+Hyperparameter tuning:
+Depth: 5 | Leaf size: 1 | Validation AP: 0.173674 | Validation F1: 0.118480 | Training time: 0.04s
+Depth: 5 | Leaf size: 5 | Validation AP: 0.135186 | Validation F1: 0.118377 | Training time: 0.04s
+Depth: 5 | Leaf size: 20 | Validation AP: 0.151609 | Validation F1: 0.118377 | Training time: 0.04s
+Depth: 10 | Leaf size: 1 | Validation AP: 0.074740 | Validation F1: 0.099208 | Training time: 0.05s
+Depth: 10 | Leaf size: 5 | Validation AP: 0.095626 | Validation F1: 0.106658 | Training time: 0.05s
+Depth: 10 | Leaf size: 20 | Validation AP: 0.144443 | Validation F1: 0.104998 | Training time: 0.05s
+Depth: 15 | Leaf size: 1 | Validation AP: 0.042156 | Validation F1: 0.090886 | Training time: 0.06s
+Depth: 15 | Leaf size: 5 | Validation AP: 0.086490 | Validation F1: 0.097543 | Training time: 0.06s
+Depth: 15 | Leaf size: 20 | Validation AP: 0.150256 | Validation F1: 0.103302 | Training time: 0.06s
+Depth: 20 | Leaf size: 1 | Validation AP: 0.028548 | Validation F1: 0.071273 | Training time: 0.07s
+Depth: 20 | Leaf size: 5 | Validation AP: 0.085157 | Validation F1: 0.083519 | Training time: 0.07s
+Depth: 20 | Leaf size: 20 | Validation AP: 0.150559 | Validation F1: 0.101186 | Training time: 0.07s
+
+Best hyperparameters: {'max_depth': 5, 'min_samples_leaf': 1}
+Best validation AP: 0.17367402187698525
+Best model training time: 0.03670495795086026
+
+Classification threshold tuning:
+
+Best threshold: 0.9743589743589743
+Best validation F1 score: 0.2810590630921851
+
+#============ DECISION TREE SUMMARY ============#
+
+Original data:
+Best hyperparameters: {'max_depth': 20, 'min_samples_leaf': 5}
+Validation AP: 0.4073
+Best threshold: 0.5
+Optimized validation F1: 0.498753
+Training time: 10.149664
+
+Oversampled data:
+Best hyperparameters: {'max_depth': 15, 'min_samples_leaf': 20}
+Validation AP: 0.369917
+Best threshold: 0.972222
+Optimized validation F1: 0.49711
+Training time: 7.347332
+
+Undersampled data:
+Best hyperparameters: {'max_depth': 5, 'min_samples_leaf': 1}
+Validation AP: 0.173674
+Best threshold: 0.974359
+Optimized validation F1: 0.281059
+Training time: 0.036705

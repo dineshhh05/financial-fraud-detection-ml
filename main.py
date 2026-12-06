@@ -1,9 +1,8 @@
 from src.preprocessing import preprocess_data
 from src.resampling import oversample_data, undersample_data
-from src.logistic_regression import tune_logistic_regression
-from src.threshold import tune_threshold
 
-# Importing the decison tree model
+from src.threshold import tune_threshold
+from src.logistic_regression import tune_logistic_regression
 from src.decision_tree import tune_decision_tree
 
 X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(verbose=False)
@@ -37,10 +36,9 @@ print(X_over.shape)
 print("\nSampling ratio:")
 print(y_over.value_counts()[1] / y_over.value_counts()[0])
 
+# UNDERSAMPLING DATA
 X_under, y_under = undersample_data(X_train, y_train)
 
-
-# UNDERSAMPLING DATA
 print("\n#============ AFTER UNDERSAMPLING ============#\n")
 
 print("Class distribution:")
@@ -57,15 +55,15 @@ print(y_under.value_counts()[1] / y_under.value_counts()[0])
 
 
 # Verifying that the validation and testing datasets have not been altered
-print("\n#============ VALIDATION AND TESTING ============#\n")
+# print("\n#============ VALIDATION AND TESTING ============#\n")
 
-print("Validation class distribution:")
-print(y_val.value_counts())
-print("Validation shape:", X_val.shape)
+# print("Validation class distribution:")
+# print(y_val.value_counts())
+# print("Validation shape:", X_val.shape)
 
-print("\nTesting class distribution:")
-print(y_test.value_counts())
-print("Testing shape:", X_test.shape)
+# print("\nTesting class distribution:")
+# print(y_test.value_counts())
+# print("Testing shape:", X_test.shape)
 
 
 
@@ -133,50 +131,92 @@ print("Validation AP:", round(best_AP_under, 6))
 print("Best threshold:", round(threshold_under, 6))
 print("Validation F1:", round(f1_under, 6))
 
-# DECISION TREE
 
-print("\n#============ DECISION TREE ============#\n")
 
-print("\n#=== DECISION TREE: ORIGINAL DATA\n")
+# DECISION TREE - ORIGINAL DATA
+print("\n#============ DECISION TREE - ORIGINAL DATA ============#\n")
+
+print("Hyperparameter tuning:")
 (
     dt_original_best_model,
     dt_original_best_params,
-    dt_original_best_f1,
+    dt_original_best_ap,
     dt_original_best_time,
     dt_original_tuning_results
 ) = tune_decision_tree(
-    X_train,
-    y_train,
-    X_val,
-    y_val
+    X_train, y_train, X_val, y_val
 )
 
-print("\n#=== DECISION TREE: OVERSAMPLED DATA\n")
+print("\nClassification threshold tuning:")
+dt_original_best_threshold, dt_original_best_f1 = tune_threshold(
+    dt_original_best_model, X_val, y_val
+)
+
+
+
+# DECISION TREE - OVERSAMPLED DATA
+print("\n#============ DECISION TREE - OVERSAMPLED DATA ============#\n")
+
+print("Hyperparameter tuning:")
 
 (
     dt_over_best_model,
     dt_over_best_params,
-    dt_over_best_f1,
+    dt_over_best_ap,
     dt_over_best_time,
     dt_over_tuning_results
 ) = tune_decision_tree(
-    X_over,
-    y_over,
-    X_val,
-    y_val
+    X_over, y_over, X_val, y_val
 )
 
-print("\n#=== DECISION TREE: UNDERSAMPLED DATA\n")
+print("\nClassification threshold tuning:")
 
+dt_over_best_threshold, dt_over_best_f1 = tune_threshold(
+    dt_over_best_model, X_val, y_val
+)
+
+
+
+# DECISION TREE - UNDERSAMPLED DATA
+print("\n#============ DECISION TREE - UNDERSAMPLED DATA ============#\n")
+
+print("Hyperparameter tuning:")
 (
     dt_under_best_model,
     dt_under_best_params,
-    dt_under_best_f1,
+    dt_under_best_ap,
     dt_under_best_time,
     dt_under_tuning_results
 ) = tune_decision_tree(
-    X_under,
-    y_under,
-    X_val,
-    y_val
+    X_under, y_under, X_val, y_val
 )
+
+print("\nClassification threshold tuning:")
+dt_under_best_threshold, dt_under_best_f1 = tune_threshold(
+    dt_under_best_model, X_val, y_val
+)
+
+
+# DECISION TREE SUMMARY
+print("\n#============ DECISION TREE SUMMARY ============#\n")
+
+print("Original data:")
+print("Best hyperparameters:", dt_original_best_params)
+print("Validation AP:", round(dt_original_best_ap, 6))
+print("Best threshold:", round(dt_original_best_threshold, 6))
+print("Optimized validation F1:", round(dt_original_best_f1, 6))
+print("Training time:", round(dt_original_best_time, 6))
+
+print("\nOversampled data:")
+print("Best hyperparameters:", dt_over_best_params)
+print("Validation AP:", round(dt_over_best_ap, 6))
+print("Best threshold:", round(dt_over_best_threshold, 6))
+print("Optimized validation F1:", round(dt_over_best_f1, 6))
+print("Training time:", round(dt_over_best_time, 6))
+
+print("\nUndersampled data:")
+print("Best hyperparameters:", dt_under_best_params)
+print("Validation AP:", round(dt_under_best_ap, 6))
+print("Best threshold:", round(dt_under_best_threshold, 6))
+print("Optimized validation F1:", round(dt_under_best_f1, 6))
+print("Training time:", round(dt_under_best_time, 6))
