@@ -1,0 +1,107 @@
+Original dataset shape:
+(1048575, 11)
+
+Missing values per column:
+step              0
+type              0
+amount            0
+nameOrig          0
+oldbalanceOrg     0
+newbalanceOrig    0
+nameDest          0
+oldbalanceDest    0
+newbalanceDest    0
+isFraud           0
+isFlaggedFraud    0
+dtype: int64
+
+Total missing values:
+0
+
+
+#============ AFTER DROPPING ============#
+
+Remaining columns:
+['step', 'type', 'amount', 'isFraud']
+
+Dataset shape after removing columns:
+(1048575, 4)
+
+Input features:
+['step', 'type', 'amount']
+
+Target variable:
+isFraud
+
+Shape of X: (1048575, 3)
+Shape of y: (1048575,)
+
+
+#============ AFTER SPLITTING ============#
+
+Training set shape: (629145, 3)
+Validation set shape: (209715, 3)
+Testing set shape: (209715, 3)
+
+Training class distribution (%):
+isFraud
+0    99.891122
+1     0.108878
+Name: proportion, dtype: float64
+
+Validation class distribution (%):
+isFraud
+0    99.890804
+1     0.109196
+Name: proportion, dtype: float64
+
+Testing class distribution (%):
+isFraud
+0    99.891281
+1     0.108719
+Name: proportion, dtype: float64
+
+
+#============ AFTER ENCODING ============#
+
+
+Encoded feature names:
+['step', 'amount', 'type_CASH_IN', 'type_CASH_OUT', 'type_DEBIT', 'type_PAYMENT', 'type_TRANSFER']
+
+First five encoded records:
+        step     amount  type_CASH_IN  type_CASH_OUT  type_DEBIT  type_PAYMENT  type_TRANSFER
+638009    35  277802.60             0              1           0             0              0
+371790    17   49186.62             1              0           0             0              0
+288101    15    4988.14             0              0           0             1              0
+79835     10    5508.97             0              0           0             1              0
+585563    33  292665.07             1              0           0             0              0
+
+Training set shape: (629145, 7)
+Validation set shape: (209715, 7)
+Testing set shape: (209715, 7)
+
+
+#============ AFTER PREPROCESSING ============#
+
+Missing values after preprocessing:
+Training: 0
+Validation: 0
+Testing: 0
+
+Final dataset dimensions:
+X_train: (629145, 7)
+y_train: (629145,)
+X_val: (209715, 7)
+y_val: (209715,)
+X_test: (209715, 7)
+y_test: (209715,)
+
+Final feature data types:
+step               int64
+amount           float64
+type_CASH_IN        int8
+type_CASH_OUT       int8
+type_DEBIT          int8
+type_PAYMENT        int8
+type_TRANSFER       int8
+dtype: object

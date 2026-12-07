@@ -3,8 +3,13 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder
 import builtins
 
+pd.set_option('display.max_columns', None)
+pd.set_option('display.max_rows', None)
+pd.set_option('display.width', None)
+pd.set_option('display.max_colwidth', None)
 
-def preprocess_data(verbose=False, nrows=None):
+
+def preprocess_data(verbose=False, nrows=1_048_575):
 
     print = builtins.print if verbose else lambda *args, **kwargs: None
 

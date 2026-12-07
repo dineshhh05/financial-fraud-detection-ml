@@ -146,7 +146,7 @@ for model in df["model"].unique():
         # Calculate average precision
         ap = average_precision_score(y_true, y_prob)
 
-        plt.plot(
+        plt.step(
             recall, precision,
             label=f"{model} - {scenario} (AP = {ap:.4f})"
         )
@@ -242,7 +242,7 @@ plt.title("Impact of Threshold Optimization on F1 Score")
 plt.xlabel("Model and Sampling Scenario")
 plt.ylabel("F1 Score")
 plt.xticks(rotation=0)
-plt.ylim(0, 0.65)
+plt.ylim(0, 1)
 plt.grid(axis="y", alpha=0.3)
 
 for container in ax.containers:

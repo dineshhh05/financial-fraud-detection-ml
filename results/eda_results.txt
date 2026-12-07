@@ -1,7 +1,6 @@
-python src/eda.py
 
 
-#============ ED ANALYSIS ============#
+#============ EXPLORATORY DATA ANALYSIS ============#
 
 
 First five records:

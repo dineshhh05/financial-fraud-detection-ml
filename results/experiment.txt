@@ -107,22 +107,22 @@ Best validation F1 score: 0.17869415804206848
 #============ DECISION TREE - ORIGINAL DATA ============#
 
 Hyperparameter tuning:
-Depth: 5 | Leaf size: 1 | Validation AP: 0.491558 | Validation F1: 0.636905 | Training time: 0.37s
-Depth: 5 | Leaf size: 5 | Validation AP: 0.491019 | Validation F1: 0.635015 | Training time: 0.39s
-Depth: 5 | Leaf size: 20 | Validation AP: 0.485428 | Validation F1: 0.625000 | Training time: 0.36s
-Depth: 10 | Leaf size: 1 | Validation AP: 0.487074 | Validation F1: 0.625698 | Training time: 0.74s
-Depth: 10 | Leaf size: 5 | Validation AP: 0.531200 | Validation F1: 0.640449 | Training time: 0.71s
-Depth: 10 | Leaf size: 20 | Validation AP: 0.535170 | Validation F1: 0.630058 | Training time: 0.67s
-Depth: 15 | Leaf size: 1 | Validation AP: 0.410902 | Validation F1: 0.602532 | Training time: 0.87s
-Depth: 15 | Leaf size: 5 | Validation AP: 0.535710 | Validation F1: 0.642458 | Training time: 0.86s
-Depth: 15 | Leaf size: 20 | Validation AP: 0.540357 | Validation F1: 0.630058 | Training time: 0.78s
-Depth: 20 | Leaf size: 1 | Validation AP: 0.362939 | Validation F1: 0.591549 | Training time: 0.95s
-Depth: 20 | Leaf size: 5 | Validation AP: 0.543696 | Validation F1: 0.659280 | Training time: 0.96s
-Depth: 20 | Leaf size: 20 | Validation AP: 0.546724 | Validation F1: 0.630058 | Training time: 0.88s
+Depth: 5 | Leaf size: 1 | Validation AP: 0.491558 | Validation F1: 0.636905 | Training time: 0.36s
+Depth: 5 | Leaf size: 5 | Validation AP: 0.491019 | Validation F1: 0.635015 | Training time: 0.35s
+Depth: 5 | Leaf size: 20 | Validation AP: 0.485428 | Validation F1: 0.625000 | Training time: 0.35s
+Depth: 10 | Leaf size: 1 | Validation AP: 0.487074 | Validation F1: 0.625698 | Training time: 0.67s
+Depth: 10 | Leaf size: 5 | Validation AP: 0.531200 | Validation F1: 0.640449 | Training time: 0.67s
+Depth: 10 | Leaf size: 20 | Validation AP: 0.535170 | Validation F1: 0.630058 | Training time: 0.65s
+Depth: 15 | Leaf size: 1 | Validation AP: 0.410902 | Validation F1: 0.602532 | Training time: 0.83s
+Depth: 15 | Leaf size: 5 | Validation AP: 0.535710 | Validation F1: 0.642458 | Training time: 0.85s
+Depth: 15 | Leaf size: 20 | Validation AP: 0.540357 | Validation F1: 0.630058 | Training time: 0.77s
+Depth: 20 | Leaf size: 1 | Validation AP: 0.362939 | Validation F1: 0.591549 | Training time: 0.92s
+Depth: 20 | Leaf size: 5 | Validation AP: 0.543696 | Validation F1: 0.659280 | Training time: 0.93s
+Depth: 20 | Leaf size: 20 | Validation AP: 0.546724 | Validation F1: 0.630058 | Training time: 0.85s
 
 Best hyperparameters: {'max_depth': 20, 'min_samples_leaf': 20}
 Best validation AP: 0.546723838737429
-Best model training time: 0.8788494998589158
+Best model training time: 0.853103166911751
 
 Classification threshold tuning:
 
@@ -132,22 +132,22 @@ Best validation F1 score: 0.635869565170382
 #============ DECISION TREE - OVERSAMPLED DATA ============#
 
 Hyperparameter tuning:
-Depth: 5 | Leaf size: 1 | Validation AP: 0.517625 | Validation F1: 0.353933 | Training time: 0.40s
-Depth: 5 | Leaf size: 5 | Validation AP: 0.517625 | Validation F1: 0.353933 | Training time: 0.39s
-Depth: 5 | Leaf size: 20 | Validation AP: 0.517312 | Validation F1: 0.352941 | Training time: 0.39s
-Depth: 10 | Leaf size: 1 | Validation AP: 0.495579 | Validation F1: 0.315917 | Training time: 0.57s
-Depth: 10 | Leaf size: 5 | Validation AP: 0.495873 | Validation F1: 0.313487 | Training time: 0.57s
-Depth: 10 | Leaf size: 20 | Validation AP: 0.491995 | Validation F1: 0.311841 | Training time: 0.57s
-Depth: 15 | Leaf size: 1 | Validation AP: 0.372957 | Validation F1: 0.291196 | Training time: 0.69s
-Depth: 15 | Leaf size: 5 | Validation AP: 0.390812 | Validation F1: 0.292952 | Training time: 0.71s
-Depth: 15 | Leaf size: 20 | Validation AP: 0.418973 | Validation F1: 0.265287 | Training time: 0.68s
-Depth: 20 | Leaf size: 1 | Validation AP: 0.334643 | Validation F1: 0.513131 | Training time: 0.75s
-Depth: 20 | Leaf size: 5 | Validation AP: 0.342965 | Validation F1: 0.499033 | Training time: 0.75s
-Depth: 20 | Leaf size: 20 | Validation AP: 0.370148 | Validation F1: 0.380556 | Training time: 0.73s
+Depth: 5 | Leaf size: 1 | Validation AP: 0.517625 | Validation F1: 0.353933 | Training time: 0.38s
+Depth: 5 | Leaf size: 5 | Validation AP: 0.517625 | Validation F1: 0.353933 | Training time: 0.38s
+Depth: 5 | Leaf size: 20 | Validation AP: 0.517312 | Validation F1: 0.352941 | Training time: 0.38s
+Depth: 10 | Leaf size: 1 | Validation AP: 0.495579 | Validation F1: 0.315917 | Training time: 0.55s
+Depth: 10 | Leaf size: 5 | Validation AP: 0.495873 | Validation F1: 0.313487 | Training time: 0.55s
+Depth: 10 | Leaf size: 20 | Validation AP: 0.491995 | Validation F1: 0.311841 | Training time: 0.56s
+Depth: 15 | Leaf size: 1 | Validation AP: 0.372957 | Validation F1: 0.291196 | Training time: 0.67s
+Depth: 15 | Leaf size: 5 | Validation AP: 0.390812 | Validation F1: 0.292952 | Training time: 0.68s
+Depth: 15 | Leaf size: 20 | Validation AP: 0.418973 | Validation F1: 0.265287 | Training time: 0.66s
+Depth: 20 | Leaf size: 1 | Validation AP: 0.334643 | Validation F1: 0.513131 | Training time: 0.73s
+Depth: 20 | Leaf size: 5 | Validation AP: 0.342965 | Validation F1: 0.499033 | Training time: 0.72s
+Depth: 20 | Leaf size: 20 | Validation AP: 0.370148 | Validation F1: 0.380556 | Training time: 0.71s
 
 Best hyperparameters: {'max_depth': 5, 'min_samples_leaf': 1}
 Best validation AP: 0.517624788775381
-Best model training time: 0.39663450000807643
+Best model training time: 0.3826986667700112
 
 Classification threshold tuning:
 
@@ -172,16 +172,16 @@ Depth: 20 | Leaf size: 20 | Validation AP: 0.350938 | Validation F1: 0.143066 | 
 
 Best hyperparameters: {'max_depth': 5, 'min_samples_leaf': 20}
 Best validation AP: 0.39013792380002194
-Best model training time: 0.004035125020891428
+Best model training time: 0.0039720418862998486
 
 Classification threshold tuning:
 
 Best threshold: 1.0
 Best validation F1 score: 0.5722222221759276
 
-#================================================#
-#============ FINAL MODEL EVALUATION ============#
-#================================================#
+#============================================================#
+#================== FINAL MODEL EVALUATION ==================#
+#============================================================#
 
 
 #============================================================#
