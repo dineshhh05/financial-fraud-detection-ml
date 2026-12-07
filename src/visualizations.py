@@ -148,6 +148,7 @@ for model in df["model"].unique():
 
         plt.step(
             recall, precision,
+            where="post",
             label=f"{model} - {scenario} (AP = {ap:.4f})"
         )
 
