@@ -1,4 +1,8 @@
-((.venv) ) sd@MacBookAir financial-fraud-detection-ml % python src/eda.py
+python src/eda.py
+
+
+#============ ED ANALYSIS ============#
+
 
 First five records:
    step      type    amount     nameOrig  oldbalanceOrg  newbalanceOrig     nameDest  oldbalanceDest  newbalanceDest  isFraud  isFlaggedFraud
@@ -9,41 +13,41 @@ First five records:
 4     1   PAYMENT  11668.14  C2048537720        41554.0        29885.86  M1230701703             0.0             0.0        0               0
 
 Dataset dimensions:
-(6362620, 11)
+(1048575, 11)
 
 Column names:
 ['step', 'type', 'amount', 'nameOrig', 'oldbalanceOrg', 'newbalanceOrig', 'nameDest', 'oldbalanceDest', 'newbalanceDest', 'isFraud', 'isFlaggedFraud']
 
 Dataset information:
 <class 'pandas.DataFrame'>
-RangeIndex: 6362620 entries, 0 to 6362619
+RangeIndex: 1048575 entries, 0 to 1048574
 Data columns (total 11 columns):
- #   Column          Dtype  
----  ------          -----  
- 0   step            int64  
- 1   type            str    
- 2   amount          float64
- 3   nameOrig        str    
- 4   oldbalanceOrg   float64
- 5   newbalanceOrig  float64
- 6   nameDest        str    
- 7   oldbalanceDest  float64
- 8   newbalanceDest  float64
- 9   isFraud         int64  
- 10  isFlaggedFraud  int64  
+ #   Column          Non-Null Count    Dtype  
+---  ------          --------------    -----  
+ 0   step            1048575 non-null  int64  
+ 1   type            1048575 non-null  str    
+ 2   amount          1048575 non-null  float64
+ 3   nameOrig        1048575 non-null  str    
+ 4   oldbalanceOrg   1048575 non-null  float64
+ 5   newbalanceOrig  1048575 non-null  float64
+ 6   nameDest        1048575 non-null  str    
+ 7   oldbalanceDest  1048575 non-null  float64
+ 8   newbalanceDest  1048575 non-null  float64
+ 9   isFraud         1048575 non-null  int64  
+ 10  isFlaggedFraud  1048575 non-null  int64  
 dtypes: float64(5), int64(3), str(3)
-memory usage: 534.0 MB
+memory usage: 88.0 MB
 
 Fraud distribution:
 isFraud
-0    6354407
-1       8213
+0    1047433
+1       1142
 Name: count, dtype: int64
 
 Fraud distribution (%):
 isFraud
-0    99.870918
-1     0.129082
+0    99.89109
+1     0.10891
 Name: proportion, dtype: float64
 
 Duplicate records:
@@ -51,20 +55,20 @@ Duplicate records:
 
 Transaction types:
 type
-CASH_OUT    2237500
-PAYMENT     2151495
-CASH_IN     1399284
-TRANSFER     532909
-DEBIT         41432
+CASH_OUT    373641
+PAYMENT     353873
+CASH_IN     227130
+TRANSFER     86753
+DEBIT         7178
 Name: count, dtype: int64
 
 Transaction types (%):
 type
-CASH_OUT    35.166331
-PAYMENT     33.814608
-CASH_IN     21.992261
-TRANSFER     8.375622
-DEBIT        0.651178
+CASH_OUT    35.633217
+PAYMENT     33.747991
+CASH_IN     21.660825
+TRANSFER     8.273419
+DEBIT        0.684548
 Name: proportion, dtype: float64
 
 Negative numerical values:
@@ -76,21 +80,21 @@ newbalanceDest    0
 dtype: int64
 
 Descriptive statistics:
-                    count          mean           std  min       25%         50%           75%           max
-step            6362620.0  2.433972e+02  1.423320e+02  1.0    156.00     239.000  3.350000e+02  7.430000e+02
-amount          6362620.0  1.798619e+05  6.038582e+05  0.0  13389.57   74871.940  2.087215e+05  9.244552e+07
-oldbalanceOrg   6362620.0  8.338831e+05  2.888243e+06  0.0      0.00   14208.000  1.073152e+05  5.958504e+07
-newbalanceOrig  6362620.0  8.551137e+05  2.924049e+06  0.0      0.00       0.000  1.442584e+05  4.958504e+07
-oldbalanceDest  6362620.0  1.100702e+06  3.399180e+06  0.0      0.00  132705.665  9.430367e+05  3.560159e+08
-newbalanceDest  6362620.0  1.224996e+06  3.674129e+06  0.0      0.00  214661.440  1.111909e+06  3.561793e+08
-isFraud         6362620.0  1.290820e-03  3.590480e-02  0.0      0.00       0.000  0.000000e+00  1.000000e+00
-isFlaggedFraud  6362620.0  2.514687e-06  1.585775e-03  0.0      0.00       0.000  0.000000e+00  1.000000e+00
+                    count          mean           std  min        25%        50%          75%          max
+step            1048575.0  2.696617e+01  1.562325e+01  1.0     15.000      20.00       39.000        95.00
+amount          1048575.0  1.586670e+05  2.649409e+05  0.1  12149.065   76343.33   213761.890  10000000.00
+oldbalanceOrg   1048575.0  8.740055e+05  2.971725e+06  0.0      0.000   16002.00   136642.020  38939424.03
+newbalanceOrig  1048575.0  8.938049e+05  3.008246e+06  0.0      0.000       0.00   174599.990  38946233.02
+oldbalanceDest  1048575.0  9.781600e+05  2.296779e+06  0.0      0.000  126377.21   915923.475  42054659.73
+newbalanceDest  1048575.0  1.114193e+06  2.416554e+06  0.0      0.000  218260.36  1149807.510  42169156.09
+isFraud         1048575.0  1.089097e-03  3.298351e-02  0.0      0.000       0.00        0.000         1.00
+isFlaggedFraud  1048575.0  0.000000e+00  0.000000e+00  0.0      0.000       0.00        0.000         0.00
 
 Unique fraud labels:
 [0 1]
 
 Unique flagged fraud labels:
-[0 1]
+[0]
 
 Missing values per column:
 step              0
@@ -108,9 +112,3 @@ dtype: int64
 
 Total missing values:
 0
-
-First 1,048,575 records:
-isFraud
-0    1047433
-1       1142
-Name: count, dtype: int64
