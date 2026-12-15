@@ -1,380 +1,325 @@
+import os
+import re
 import pandas as pd
 import matplotlib.pyplot as plt
-from sklearn.metrics import ConfusionMatrixDisplay
-from sklearn.metrics import roc_curve, auc
-from sklearn.metrics import precision_recall_curve, average_precision_score
-import os
+import numpy as np
 
-# Load final evaluation results
-df = pd.read_csv("results/final_evaluation.csv")
+from sklearn.metrics import (
+    precision_recall_curve,
+    average_precision_score,
+    roc_curve,
+    roc_auc_score,
+    ConfusionMatrixDisplay
+)
 
-# Create a folder to save visualizations
-os.makedirs("results/visualizations", exist_ok=True)
+
+RESULTS_DIR = "results"
+PREDICTIONS_DIR = f"{RESULTS_DIR}/predictions"
+OUTPUT_DIR = f"{RESULTS_DIR}/visualizations"
+
+os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
-# ============ CONFUSION MATRICES ============ #
+models = ["Decision Tree", "Random Forest"]
 
-for threshold_type in df["threshold_type"].unique():
+scenarios = ["Original", "Oversampled", "Undersampled"]
 
-    data = df[df["threshold_type"] == threshold_type]
+colors = {
+    "Original": "tab:blue",
+    "Oversampled": "tab:orange",
+    "Undersampled": "tab:green"
+}
 
-    models = data["model"].unique()
-    scenarios = ["Original", "Oversampled", "Undersampled"]
 
-    fig, axes = plt.subplots(2, 3, figsize=(18, 10))
+# LOAD RESULTS
+
+evaluation_df = pd.read_csv(
+    f"{RESULTS_DIR}/final_evaluation.csv"
+)
+
+predictions = {}
+
+for model in models:
+
+    for scenario in scenarios:
+
+        filename = model.replace(" ", "_") + "_" + scenario
+
+        predictions[(model, scenario)] = pd.read_csv(
+            f"{PREDICTIONS_DIR}/{filename}.csv"
+        )
+
+
+# 1. PRECISION-RECALL CURVES
+
+fig, axes = plt.subplots(
+    1, 2, figsize=(13, 5), sharey=True
+)
+
+for ax, model in zip(axes, models):
+
+    for scenario in scenarios:
+
+        data = predictions[(model, scenario)]
+
+        precision, recall, _ = precision_recall_curve(
+            data["y_true"], data["y_prob"]
+        )
+
+        ap = average_precision_score(
+            data["y_true"], data["y_prob"]
+        )
+
+        ax.step(
+            recall,
+            precision,
+            where="post",
+            color=colors[scenario],
+            label=f"{scenario} (AP = {ap:.4f})"
+        )
+
+        # Mark the optimized operating point
+        selected = evaluation_df[
+            (evaluation_df["model"] == model) &
+            (evaluation_df["scenario"] == scenario) &
+            (evaluation_df["threshold_type"] == "Optimized")
+        ]
+
+        if not selected.empty:
+
+            ax.scatter(
+                selected.iloc[0]["recall"],
+                selected.iloc[0]["precision"],
+                color=colors[scenario],
+                edgecolor="black",
+                zorder=5
+            )
+
+    prevalence = data["y_true"].mean()
+
+    ax.axhline(
+        prevalence,
+        color="gray",
+        linestyle="--",
+        label="Random baseline"
+    )
+
+    ax.set_title(model)
+    ax.set_xlabel("Recall")
+    ax.set_ylabel("Precision")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.05)
+    ax.legend()
+    ax.grid(alpha=0.2)
+
+fig.suptitle("Precision-Recall Curves — Test Set")
+
+fig.tight_layout()
+
+fig.savefig(
+    f"{OUTPUT_DIR}/precision_recall_curves.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close(fig)
+
+
+# 2. ROC CURVES
+
+fig, axes = plt.subplots(
+    1, 2, figsize=(13, 5), sharey=True
+)
+
+for ax, model in zip(axes, models):
+
+    for scenario in scenarios:
+
+        data = predictions[(model, scenario)]
+
+        fpr, tpr, _ = roc_curve(
+            data["y_true"], data["y_prob"]
+        )
+
+        auc = roc_auc_score(
+            data["y_true"], data["y_prob"]
+        )
+
+        ax.plot(
+            fpr,
+            tpr,
+            color=colors[scenario],
+            label=f"{scenario} (AUC = {auc:.4f})"
+        )
+
+    ax.plot(
+        [0, 1], [0, 1],
+        color="gray",
+        linestyle="--",
+        label="Random baseline"
+    )
+
+    ax.set_title(model)
+    ax.set_xlabel("False Positive Rate")
+    ax.set_ylabel("True Positive Rate")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.05)
+    ax.legend(loc="lower right")
+    ax.grid(alpha=0.2)
+
+fig.suptitle("ROC Curves — Test Set")
+
+fig.tight_layout()
+
+fig.savefig(
+    f"{OUTPUT_DIR}/roc_curves.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close(fig)
+
+
+# 3. VALIDATION RECALL VS FAR
+
+# Extract the validation table from the saved experiment output
+with open(f"{RESULTS_DIR}/experiment_results.txt") as file:
+
+    log = file.read()
+
+section = log.split(
+    "========== VALIDATION RECALL VS FAR =========="
+)[1].split(
+    "Values represent the minimum achievable FAR"
+)[0]
+
+recall_targets = [50, 60, 70, 80, 90]
+
+validation_far = {}
+
+current_model = None
+
+for line in section.splitlines():
+
+    match = re.match(
+        r"^\s*(?:(Decision Tree|Random Forest)\s+)?"
+        r"(Original|Oversampled|Undersampled)\s+(.+)$",
+        line
+    )
+
+    if match:
+
+        model, scenario, values = match.groups()
+
+        if model is not None:
+            current_model = model
+
+        validation_far[(current_model, scenario)] = [
+            float(value) for value in values.split()
+        ]
+
+
+fig, axes = plt.subplots(
+    1, 2, figsize=(13, 5), sharey=True
+)
+
+for ax, model in zip(axes, models):
+
+    for scenario in scenarios:
+
+        ax.plot(
+            recall_targets,
+            validation_far[(model, scenario)],
+            marker="o",
+            color=colors[scenario],
+            label=scenario
+        )
+
+    ax.axvline(
+        50,
+        color="gray",
+        linestyle="--",
+        label="Selected recall target"
+    )
+
+    ax.set_title(model)
+    ax.set_xlabel("Target Recall (%)")
+    ax.set_ylabel("Minimum False Alert Rate (%)")
+    ax.set_xticks(recall_targets)
+    ax.set_ylim(0, 105)
+    ax.legend()
+    ax.grid(alpha=0.2)
+
+fig.suptitle("Recall vs Minimum FAR — Validation Set")
+
+fig.tight_layout()
+
+fig.savefig(
+    f"{OUTPUT_DIR}/recall_far_tradeoff.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close(fig)
+
+
+# 4 AND 5. CONFUSION MATRICES
+
+for strategy in ["Default", "Optimized"]:
+
+    fig, axes = plt.subplots(
+        2, 3, figsize=(15, 9)
+    )
 
     for i, model in enumerate(models):
+
         for j, scenario in enumerate(scenarios):
 
-            row = data[
-                (data["model"] == model) &
-                (data["scenario"] == scenario)
+            ax = axes[i, j]
+
+            row = evaluation_df[
+                (evaluation_df["model"] == model) &
+                (evaluation_df["scenario"] == scenario) &
+                (evaluation_df["threshold_type"] == strategy)
             ].iloc[0]
 
-            # Construct confusion matrix
-            cm = [
-                [row["TN"], row["FP"]],
-                [row["FN"], row["TP"]]
-            ]
+            matrix = np.array([
+                [int(row["TN"]), int(row["FP"])],
+                [int(row["FN"]), int(row["TP"])]
+            ])
 
             display = ConfusionMatrixDisplay(
-                confusion_matrix=__import__("numpy").array(cm, dtype=int),
+                confusion_matrix=matrix,
                 display_labels=["Legitimate", "Fraud"]
             )
 
             display.plot(
-                ax=axes[i, j],
+                ax=ax,
                 cmap="Blues",
-                values_format="d",
+                values_format=",d",
                 colorbar=False
             )
 
-            axes[i, j].set_title(
-                f"{model}\n{scenario}\n"
+            ax.set_title(
+                f"{model} — {scenario}\n"
                 f"Threshold: {row['threshold']:.4f}"
             )
 
     fig.suptitle(
-        f"Confusion Matrices - {threshold_type}",
-        fontsize=18
+        f"Confusion Matrices — {strategy} Thresholds"
     )
 
-    plt.tight_layout()
+    fig.tight_layout()
 
-    plt.savefig(
-        f"results/visualizations/confusion_matrix_{threshold_type}.png",
+    fig.savefig(
+        f"{OUTPUT_DIR}/confusion_matrices_"
+        f"{strategy.lower()}.png",
         dpi=300,
         bbox_inches="tight"
     )
 
     plt.close(fig)
 
-print("Confusion matrices saved successfully!")
 
-
-
-# ============ ROC CURVES ============ #
-
-plt.figure(figsize=(10, 8))
-
-for model in df["model"].unique():
-    for scenario in ["Original", "Oversampled", "Undersampled"]:
-
-        filename = model.replace(" ", "_") + "_" + scenario
-        predictions = pd.read_csv(
-            f"results/predictions/{filename}.csv"
-        )
-
-        y_true = predictions["y_true"]
-        y_prob = predictions["y_prob"]
-
-        # Calculate ROC curve
-        fpr, tpr, thresholds = roc_curve(y_true, y_prob)
-
-        # Calculate area under the curve
-        roc_auc = auc(fpr, tpr)
-
-        plt.plot(
-            fpr, tpr,
-            label=f"{model} - {scenario} (AUC = {roc_auc:.4f})"
-        )
-
-
-# Random classifier baseline
-plt.plot([0, 1], [0, 1], linestyle="--", color="gray",
-         label="Random Classifier")
-
-plt.xlabel("False Positive Rate")
-plt.ylabel("True Positive Rate")
-plt.title("ROC Curves - Model Comparison")
-plt.legend(loc="lower right")
-plt.grid(alpha=0.3)
-plt.tight_layout()
-
-plt.savefig(
-    "results/visualizations/roc_curves.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close()
-
-print("ROC curves saved successfully!")
-
-
-
-# ============ PRECISION-RECALL CURVES ============ #
-
-plt.figure(figsize=(10, 8))
-
-for model in df["model"].unique():
-    for scenario in ["Original", "Oversampled", "Undersampled"]:
-        filename = model.replace(" ", "_") + "_" + scenario
-
-        predictions = pd.read_csv(
-            f"results/predictions/{filename}.csv"
-        )
-
-        y_true = predictions["y_true"]
-        y_prob = predictions["y_prob"]
-
-        # Calculate precision-recall curve
-        precision, recall, thresholds = precision_recall_curve(
-            y_true, y_prob
-        )
-
-        # Calculate average precision
-        ap = average_precision_score(y_true, y_prob)
-
-        plt.step(
-            recall, precision,
-            where="post",
-            label=f"{model} - {scenario} (AP = {ap:.4f})"
-        )
-
-# Random classifier baseline
-baseline = y_true.mean()
-
-plt.axhline(
-    y=baseline,
-    linestyle="--",
-    color="gray",
-    label=f"Random Classifier (AP = {baseline:.4f})"
-)
-
-plt.xlabel("Recall")
-plt.ylabel("Precision")
-plt.title("Precision-Recall Curves - Model Comparison")
-plt.legend(loc="upper right")
-plt.grid(alpha=0.3)
-plt.tight_layout()
-
-plt.savefig(
-    "results/visualizations/precision_recall_curves.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-plt.close()
-print("Precision-recall curves saved successfully!")
-
-
-# ============ PERFORMANCE COMPARISON ============ #
-
-for threshold_type in ["Default", "Optimized"]:
-
-    data = df[df["threshold_type"] == threshold_type].copy()
-
-    data["configuration"] = (
-        data["model"] + "\n" + data["scenario"]
-    )
-
-    ax = data.set_index("configuration")[
-        ["precision", "recall", "f1"]
-    ].plot(
-        kind="bar",
-        figsize=(14, 7),
-        color=["#6495ED", "#FFA07A", "#66CDAA"],
-        width=0.75
-    )
-
-    plt.title(f"Model Performance - {threshold_type} Threshold")
-    plt.xlabel("Model and Sampling Scenario")
-    plt.ylabel("Score")
-    plt.xticks(rotation=0)
-    plt.ylim(0, 1)
-    plt.legend(["Precision", "Recall", "F1 Score"])
-    plt.grid(axis="y", alpha=0.3)
-
-    for container in ax.containers:
-        ax.bar_label(container, fmt="%.3f", fontsize=8)
-
-    plt.tight_layout()
-
-    plt.savefig(
-        f"results/visualizations/performance_{threshold_type}.png",
-        dpi=300,
-        bbox_inches="tight"
-    )
-    plt.close()
-print("Performance comparison graphs saved successfully!")
-
-
-
-# ============ THRESHOLD COMPARISON ============ #
-comparison = df.pivot(
-    index=["model", "scenario"],
-    columns="threshold_type",
-    values="f1"
-)
-
-comparison.index = [
-    f"{model}\n{scenario}"
-    for model, scenario in comparison.index
-]
-
-ax = comparison[["Default", "Optimized"]].plot(
-    kind="bar",
-    figsize=(14, 7),
-    color=["#A0AEC0", "#9370DB"],
-    width=0.7
-)
-
-plt.title("Impact of Threshold Optimization on F1 Score")
-plt.xlabel("Model and Sampling Scenario")
-plt.ylabel("F1 Score")
-plt.xticks(rotation=0)
-plt.ylim(0, 1)
-plt.grid(axis="y", alpha=0.3)
-
-for container in ax.containers:
-    ax.bar_label(container, fmt="%.3f", fontsize=9)
-
-plt.tight_layout()
-
-plt.savefig(
-    "results/visualizations/threshold_comparison.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-plt.close()
-print("Threshold comparison graph saved successfully!")
-
-# ============ PERFORMANCE HEATMAP ============ #
-
-data = df[df["threshold_type"] == "Optimized"].copy()
-
-data["configuration"] = (
-    data["model"] + " - " + data["scenario"]
-)
-
-metrics = ["precision", "recall", "f1", "average_precision"]
-
-heatmap_data = data[metrics].to_numpy()
-
-fig, ax = plt.subplots(figsize=(10, 7))
-
-heatmap = ax.imshow(
-    heatmap_data,
-    cmap="Greens",
-    vmin=0,
-    vmax=1,
-    aspect="auto"
-)
-
-ax.set_xticks(range(len(metrics)))
-ax.set_xticklabels([
-    "Precision", "Recall", "F1 Score", "Average Precision"
-])
-
-ax.set_yticks(range(len(data)))
-ax.set_yticklabels(data["configuration"])
-
-# Display values inside each cell
-for i in range(len(data)):
-    for j in range(len(metrics)):
-
-        value = heatmap_data[i, j]
-
-        ax.text(
-            j, i, f"{value:.3f}",
-            ha="center",
-            va="center",
-            color="white" if value > 0.5 else "black"
-        )
-
-fig.colorbar(heatmap, ax=ax, label="Score")
-
-plt.title("Model Performance Heatmap - Optimized Thresholds")
-plt.tight_layout()
-
-plt.savefig(
-    "results/visualizations/performance_heatmap.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close()
-print("Performance heatmap saved successfully!")
-
-
-
-# ============ DETECTED VS MISSED FRAUD ============ #
-
-data = df[df["threshold_type"] == "Optimized"].copy()
-
-data["configuration"] = (
-    data["model"] + " - " + data["scenario"]
-)
-
-fig, ax = plt.subplots(figsize=(12, 7))
-
-# Detected fraudulent transactions
-detected = ax.barh(
-    data["configuration"],
-    data["TP"],
-    color="#31966B",
-    label="Detected Fraud"
-)
-
-# Missed fraudulent transactions
-missed = ax.barh(
-    data["configuration"],
-    data["FN"],
-    left=data["TP"],
-    color="#DC7777",
-    label="Missed Fraud"
-)
-
-# Display transaction counts inside bars
-ax.bar_label(
-    detected,
-    label_type="center",
-    color="white",
-    fontsize=10
-)
-
-ax.bar_label(
-    missed,
-    label_type="center",
-    color="white",
-    fontsize=10
-)
-
-ax.invert_yaxis()
-
-plt.title("Detected vs. Missed Fraud - Optimized Thresholds")
-plt.xlabel("Number of Fraudulent Transactions")
-plt.ylabel("Model and Sampling Scenario")
-plt.legend(loc="upper center", bbox_to_anchor=(0.5, -0.12),
-           ncol=2)
-
-plt.tight_layout()
-
-plt.savefig(
-    "results/visualizations/detected_vs_missed_fraud.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.close()
-print("Fraud detection comparison saved successfully!")
+print("All 5 visualizations generated successfully.")
+print(f"Saved to {OUTPUT_DIR}/")
