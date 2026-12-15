@@ -47,6 +47,9 @@ def preprocess_data(verbose=False, nrows=1_048_575):
     print("\nDataset shape after removing columns:")
     print(df.shape)
 
+    # Feature engineering
+    df["hour_of_day"] = df["step"] % 24
+
 
     # Separate input features and target variable
     X = df.drop(columns=["isFraud"])

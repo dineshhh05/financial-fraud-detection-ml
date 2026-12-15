@@ -1,17 +1,19 @@
 from src.preprocessing import preprocess_data
 from src.resampling import oversample_data, undersample_data
+from src.decision_tree import tune_decision_tree
 from src.random_forest import tune_random_forest
-from src.gradient_boosting import tune_gradient_boosting
+from src.threshold import (
+    get_threshold_curve,
+    analyze_thresholds,
+    select_threshold
+)
 from src.evaluation import evaluate_model
 
 import pandas as pd
 import os
 
 
-# EXPERIMENT CONFIGURATION
-
-MAX_FAR = 0.10
-RESULTS_DIR = "results/recall_optimized"
+RESULTS_DIR = "results/final"
 
 os.makedirs(f"{RESULTS_DIR}/predictions", exist_ok=True)
 
@@ -27,11 +29,7 @@ X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(
 # RESAMPLING
 
 X_over, y_over = oversample_data(X_train, y_train)
-
 X_under, y_under = undersample_data(X_train, y_train)
-
-
-# TRAINING SCENARIOS
 
 scenarios = [
     ("Original", X_train, y_train),
@@ -39,48 +37,34 @@ scenarios = [
     ("Undersampled", X_under, y_under)
 ]
 
-
-# CLASSIFICATION MODELS
-
 algorithms = [
-    ("Random Forest", tune_random_forest),
-    ("Gradient Boosting", tune_gradient_boosting)
+    ("Decision Tree", tune_decision_tree),
+    ("Random Forest", tune_random_forest)
 ]
 
 
-# MODEL TRAINING AND SELECTION
+# MODEL TRAINING
 
 selected_models = []
 tuning_results = []
 best_configurations = []
+threshold_results = []
+validation_curves = []
 
 for model_name, tune_model in algorithms:
 
     for scenario, X_data, y_data in scenarios:
 
-        print("\n" + "=" * 70)
-        print(f"{model_name.upper()} - {scenario.upper()}")
-        print("=" * 70)
-
-        print("\nTraining class distribution:")
-        print(y_data.value_counts())
+        print(f"\n========== {model_name} | {scenario} ==========")
 
         model, best_result, results = tune_model(
-            X_data,
-            y_data,
-            X_val,
-            y_val,
-            max_far=MAX_FAR
+            X_data, y_data, X_val, y_val
         )
 
-        selected_models.append(
-            (
-                model_name,
-                scenario,
-                model,
-                best_result["threshold"]
-            )
-        )
+        print(f"Candidates evaluated: {len(results)}")
+
+        for key, value in best_result.items():
+            print(f"{key}: {value}")
 
         best_configurations.append({
             "model": model_name,
@@ -96,45 +80,150 @@ for model_name, tune_model in algorithms:
                 **result
             })
 
+        # Analyze validation precision-recall curve
+        y_val_prob = model.predict_proba(X_val)[:, 1]
 
-# SAVE VALIDATION RESULTS
+        curve = get_threshold_curve(y_val, y_val_prob)
 
-tuning_df = pd.DataFrame(tuning_results)
+        analysis = analyze_thresholds(curve)
 
-tuning_df.to_csv(
+        threshold_results.append(
+            analysis.assign(
+                model=model_name,
+                scenario=scenario
+            )
+        )
+
+        validation_curves.append(
+            curve.assign(
+                model=model_name,
+                scenario=scenario
+            )
+        )
+
+        selected_models.append(
+            (model_name, scenario, model, curve)
+        )
+
+
+# SAVE TRAINING AND VALIDATION RESULTS
+
+pd.DataFrame(tuning_results).to_csv(
     f"{RESULTS_DIR}/hyperparameter_tuning.csv",
     index=False
 )
 
-best_df = pd.DataFrame(best_configurations)
-
-best_df.to_csv(
+pd.DataFrame(best_configurations).to_csv(
     f"{RESULTS_DIR}/best_configurations.csv",
     index=False
 )
 
-print("\nBEST VALIDATION CONFIGURATIONS\n")
+threshold_df = pd.concat(
+    threshold_results, ignore_index=True
+)
 
-print(best_df.to_string(index=False))
+threshold_df.to_csv(
+    f"{RESULTS_DIR}/threshold_analysis.csv",
+    index=False
+)
+
+pd.concat(validation_curves, ignore_index=True).to_csv(
+    f"{RESULTS_DIR}/validation_curves.csv",
+    index=False
+)
+
+
+# DISPLAY RECALL VS FAR TRADE-OFF
+
+print("\n========== VALIDATION RECALL VS FAR ==========\n")
+
+far_table = threshold_df.pivot(
+    index=["model", "scenario"],
+    columns="target_recall",
+    values="false_alert_rate"
+)
+
+far_table = far_table * 100
+
+far_table.columns = [
+    f"{target:.0%} Recall"
+    for target in far_table.columns
+]
+
+print(far_table.round(2).to_string())
+
+print("\nValues represent the minimum achievable FAR (%).")
+
+
+# SELECT A COMMON RECALL TARGET
+
+while True:
+
+    try:
+
+        target = int(input(
+            "\nSelect target recall (50, 60, 70, 80, 90): "
+        ))
+
+        if target in [50, 60, 70, 80, 90]:
+            break
+
+    except ValueError:
+        pass
+
+    print("Please enter a valid recall target.")
+
+TARGET_RECALL = target / 100
+
+print(f"\nSelected recall target: {TARGET_RECALL:.0%}")
+
+
+# SELECT THRESHOLDS USING VALIDATION DATA
+
+final_models = []
+threshold_selections = []
+
+for model_name, scenario, model, curve in selected_models:
+
+    best = select_threshold(curve, TARGET_RECALL)
+
+    optimized_threshold = (
+        best["threshold"] if best is not None else None
+    )
+
+    threshold_selections.append({
+        "model": model_name,
+        "scenario": scenario,
+        "target_recall": TARGET_RECALL,
+        "feasible": best is not None,
+        **(best if best is not None else {})
+    })
+
+    final_models.append(
+        (model_name, scenario, model, optimized_threshold)
+    )
+
+pd.DataFrame(threshold_selections).to_csv(
+    f"{RESULTS_DIR}/selected_thresholds.csv",
+    index=False
+)
 
 
 # FINAL TEST EVALUATION
 
 evaluation_results = []
 
-for model_name, scenario, model, optimized_threshold in selected_models:
+for model_name, scenario, model, optimized_threshold in final_models:
 
     y_prob = model.predict_proba(X_test)[:, 1]
 
-    predictions_df = pd.DataFrame({
+    predictions = pd.DataFrame({
         "y_true": y_test.to_numpy(),
         "y_prob": y_prob,
         "y_pred_default": (y_prob >= 0.5).astype(int)
     })
 
-    thresholds = [
-        ("Default", 0.5)
-    ]
+    thresholds = [("Default", 0.5)]
 
     if optimized_threshold is not None:
 
@@ -142,45 +231,30 @@ for model_name, scenario, model, optimized_threshold in selected_models:
             ("Optimized", optimized_threshold)
         )
 
-        predictions_df["y_pred_optimized"] = (
+        predictions["y_pred_optimized"] = (
             y_prob >= optimized_threshold
         ).astype(int)
 
     else:
 
-        predictions_df["y_pred_optimized"] = pd.NA
+        predictions["y_pred_optimized"] = pd.NA
 
         print(
-            f"\n{model_name} - {scenario}: "
-            "No feasible FAR-constrained threshold."
+            f"\n{model_name} | {scenario}: "
+            "No feasible optimized threshold."
         )
-
-
-    # SAVE RAW PREDICTIONS
 
     filename = model_name.replace(" ", "_") + "_" + scenario
 
-    predictions_df.to_csv(
+    predictions.to_csv(
         f"{RESULTS_DIR}/predictions/{filename}.csv",
         index=False
     )
 
-
-    # EVALUATE THRESHOLDS
-
     for threshold_type, threshold in thresholds:
 
-        print("\n" + "=" * 70)
-        print(f"Model: {model_name}")
-        print(f"Scenario: {scenario}")
-        print(f"Threshold type: {threshold_type}")
-        print("=" * 70)
-
         result = evaluate_model(
-            model,
-            X_test,
-            y_test,
-            threshold
+            y_test, y_prob, threshold
         )
 
         evaluation_results.append({
@@ -191,7 +265,7 @@ for model_name, scenario, model, optimized_threshold in selected_models:
         })
 
 
-# SAVE FINAL EVALUATION
+# SAVE FINAL RESULTS
 
 evaluation_df = pd.DataFrame(evaluation_results)
 
@@ -200,10 +274,31 @@ evaluation_df.to_csv(
     index=False
 )
 
-print("\n" + "=" * 70)
-print("FINAL EVALUATION RESULTS")
-print("=" * 70)
 
-print(evaluation_df.to_string(index=False))
+# DISPLAY SIMPLIFIED RESULTS
 
-print("\nAll results saved successfully.")
+print("\n========== FINAL TEST RESULTS ==========\n")
+
+summary = evaluation_df[[
+    "model",
+    "scenario",
+    "threshold_type",
+    "threshold",
+    "recall",
+    "precision",
+    "false_alert_rate",
+    "average_precision",
+    "TP",
+    "FP",
+    "FN"
+]].copy()
+
+summary = summary.rename(columns={
+    "threshold_type": "strategy",
+    "false_alert_rate": "FAR",
+    "average_precision": "AP"
+})
+
+print(summary.round(4).to_string(index=False))
+
+print(f"\nAll detailed results saved to {RESULTS_DIR}/")

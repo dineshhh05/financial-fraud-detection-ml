@@ -1,42 +1,63 @@
-import numpy as np
+import pandas as pd
 from sklearn.metrics import precision_recall_curve
 
 
-def tune_threshold(y_val, y_prob, max_far=0.10):
+def get_threshold_curve(y_val, y_prob):
 
-    # Calculate precision and recall at all available thresholds
     precision, recall, thresholds = precision_recall_curve(
         y_val, y_prob
     )
 
-    # Remove the final point without a corresponding threshold
-    precision = precision[:-1]
-    recall = recall[:-1]
+    return pd.DataFrame({
+        "threshold": thresholds,
+        "precision": precision[:-1],
+        "recall": recall[:-1],
+        "false_alert_rate": 1 - precision[:-1]
+    })
 
-    # Calculate false alert rate
-    far = 1 - precision
 
-    # Find thresholds satisfying the FAR constraint
-    valid_indices = np.where(
-        (far <= max_far + 1e-12) & (recall > 0)
-    )[0]
+def select_threshold(curve, target_recall):
 
-    # No threshold satisfies the constraint
-    if len(valid_indices) == 0:
-        return None, None, None
-
-    # Maximize recall
-    best_recall = np.max(recall[valid_indices])
-
-    candidates = valid_indices[
-        recall[valid_indices] == best_recall
+    # Find thresholds meeting the recall requirement
+    candidates = curve[
+        curve["recall"] >= target_recall
     ]
 
-    # Break ties by minimizing FAR
-    best_index = candidates[np.argmin(far[candidates])]
+    if candidates.empty:
+        return None
 
-    return (
-        thresholds[best_index],
-        recall[best_index],
-        far[best_index]
-    )
+    # Minimize FAR, then maximize recall
+    best = candidates.sort_values(
+        by=["false_alert_rate", "recall", "threshold"],
+        ascending=[True, False, False]
+    ).iloc[0]
+
+    return best.to_dict()
+
+
+def analyze_thresholds(curve):
+
+    recall_targets = [0.50, 0.60, 0.70, 0.80, 0.90]
+
+    results = []
+
+    for target in recall_targets:
+
+        best = select_threshold(curve, target)
+
+        if best is not None:
+            results.append({
+                "target_recall": target,
+                **best
+            })
+
+        else:
+            results.append({
+                "target_recall": target,
+                "threshold": None,
+                "precision": None,
+                "recall": None,
+                "false_alert_rate": None
+            })
+
+    return pd.DataFrame(results)
