@@ -1,0 +1,79 @@
+
+========== Decision Tree | Original ==========
+Candidates evaluated: 12
+max_depth: 10
+min_samples_leaf: 5
+validation_ap: 0.5543393448422238
+training_time: 0.7448357911780477
+
+========== Decision Tree | Oversampled ==========
+Candidates evaluated: 12
+max_depth: 10
+min_samples_leaf: 20
+validation_ap: 0.5247220166824539
+training_time: 0.577437125146389
+
+========== Decision Tree | Undersampled ==========
+Candidates evaluated: 12
+max_depth: 5
+min_samples_leaf: 5
+validation_ap: 0.4061504381982324
+training_time: 0.004233332816511393
+
+========== Random Forest | Original ==========
+Candidates evaluated: 12
+n_estimators: 50
+max_depth: 10
+min_samples_leaf: 5
+validation_ap: 0.6058215120864671
+training_time: 1.8092977497726679
+
+========== Random Forest | Oversampled ==========
+Candidates evaluated: 12
+n_estimators: 50
+max_depth: 10
+min_samples_leaf: 20
+validation_ap: 0.5723223878130504
+training_time: 1.907397708389908
+
+========== Random Forest | Undersampled ==========
+Candidates evaluated: 12
+n_estimators: 100
+max_depth: 10
+min_samples_leaf: 5
+validation_ap: 0.5375659355834778
+training_time: 0.07059175008907914
+
+========== VALIDATION RECALL VS FAR ==========
+
+                            50% Recall  60% Recall  70% Recall  80% Recall  90% Recall
+model         scenario                                                                
+Decision Tree Original            7.26       87.09       96.82       98.95       99.76
+              Oversampled        14.60       67.76       97.07       99.05       99.76
+              Undersampled       66.76       91.73       95.88       98.98       99.89
+Random Forest Original            1.67       59.17       92.60       98.06       99.23
+              Oversampled        21.48       73.46       93.42       97.54       99.16
+              Undersampled       38.83       82.86       93.05       97.40       99.21
+
+Values represent the minimum achievable FAR (%).
+
+Select target recall (50, 60, 70, 80, 90): 
+Selected recall target: 50%
+
+========== FINAL TEST RESULTS ==========
+
+        model     scenario  strategy  threshold  recall  precision    FAR     AP  TP   FP  FN
+Decision Tree     Original   Default     0.5000  0.5614     0.9481 0.0519 0.6144 128    7 100
+Decision Tree     Original Optimized     0.4444  0.5746     0.9225 0.0775 0.6144 131   11  97
+Decision Tree  Oversampled   Default     0.5000  0.6754     0.1654 0.8346 0.5608 154  777  74
+Decision Tree  Oversampled Optimized     0.9663  0.5482     0.8503 0.1497 0.5608 125   22 103
+Decision Tree Undersampled   Default     0.5000  0.6886     0.0876 0.9124 0.4499 157 1636  71
+Decision Tree Undersampled Optimized     0.8333  0.5526     0.3520 0.6480 0.4499 126  232 102
+Random Forest     Original   Default     0.5000  0.5351     1.0000 0.0000 0.6519 122    0 106
+Random Forest     Original Optimized     0.3214  0.5833     0.9638 0.0362 0.6519 133    5  95
+Random Forest  Oversampled   Default     0.5000  0.6579     0.2443 0.7557 0.6131 150  464  78
+Random Forest  Oversampled Optimized     0.8587  0.5570     0.7938 0.2062 0.6131 127   33 101
+Random Forest Undersampled   Default     0.5000  0.6974     0.1095 0.8905 0.5865 159 1293  69
+Random Forest Undersampled Optimized     0.8244  0.5395     0.6089 0.3911 0.5865 123   79 105
+
+All detailed results saved to results/final/

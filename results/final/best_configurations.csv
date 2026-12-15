@@ -1,0 +1,7 @@
+model,scenario,max_depth,min_samples_leaf,validation_ap,training_time,n_estimators
+Decision Tree,Original,10,5,0.5543393448422238,0.7448357911780477,
+Decision Tree,Oversampled,10,20,0.5247220166824539,0.577437125146389,
+Decision Tree,Undersampled,5,5,0.4061504381982324,0.004233332816511393,
+Random Forest,Original,10,5,0.6058215120864671,1.8092977497726679,50.0
+Random Forest,Oversampled,10,20,0.5723223878130504,1.907397708389908,50.0
+Random Forest,Undersampled,10,5,0.5375659355834778,0.07059175008907914,100.0
