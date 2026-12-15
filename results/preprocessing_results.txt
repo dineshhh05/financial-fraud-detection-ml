@@ -1,8 +1,5 @@
-sahit@de:67:0d:9d:bb:37 financial-fraud-detection-ml %  source /Users/sahit/Desktop/financial
--fraud-detection-ml/.venv/bin/activate
-((.venv) ) sahit@de:67:0d:9d:bb:37 financial-fraud-detection-ml % python src/preprocessing.py 
 Original dataset shape:
-(6362620, 11)
+(1048575, 11)
 
 Missing values per column:
 step              0
@@ -28,7 +25,7 @@ Remaining columns:
 ['step', 'type', 'amount', 'isFraud']
 
 Dataset shape after removing columns:
-(6362620, 4)
+(1048575, 4)
 
 Input features:
 ['step', 'type', 'amount']
@@ -36,32 +33,32 @@ Input features:
 Target variable:
 isFraud
 
-Shape of X: (6362620, 3)
-Shape of y: (6362620,)
+Shape of X: (1048575, 3)
+Shape of y: (1048575,)
 
 
 #============ AFTER SPLITTING ============#
 
-Training set shape: (3817572, 3)
-Validation set shape: (1272524, 3)
-Testing set shape: (1272524, 3)
+Training set shape: (629145, 3)
+Validation set shape: (209715, 3)
+Testing set shape: (209715, 3)
 
 Training class distribution (%):
 isFraud
-0    99.870913
-1     0.129087
+0    99.891122
+1     0.108878
 Name: proportion, dtype: float64
 
 Validation class distribution (%):
 isFraud
-0    99.870887
-1     0.129113
+0    99.890804
+1     0.109196
 Name: proportion, dtype: float64
 
 Testing class distribution (%):
 isFraud
-0    99.870965
-1     0.129035
+0    99.891281
+1     0.108719
 Name: proportion, dtype: float64
 
 
@@ -72,18 +69,16 @@ Encoded feature names:
 ['step', 'amount', 'type_CASH_IN', 'type_CASH_OUT', 'type_DEBIT', 'type_PAYMENT', 'type_TRANSFER']
 
 First five encoded records:
-         step     amount  type_CASH_IN  ...  type_DEBIT  type_PAYMENT  type_TRANSFER
-5378122   376   53689.21             0  ...           0             0              0
-468094     19  284172.35             0  ...           0             0              0
-2872745   227   18915.18             0  ...           0             0              0
-2232908   186  279143.18             0  ...           0             0              0
-4536553   326   72556.77             0  ...           0             0              0
+        step     amount  type_CASH_IN  type_CASH_OUT  type_DEBIT  type_PAYMENT  type_TRANSFER
+638009    35  277802.60             0              1           0             0              0
+371790    17   49186.62             1              0           0             0              0
+288101    15    4988.14             0              0           0             1              0
+79835     10    5508.97             0              0           0             1              0
+585563    33  292665.07             1              0           0             0              0
 
-[5 rows x 7 columns]
-
-Training set shape: (3817572, 7)
-Validation set shape: (1272524, 7)
-Testing set shape: (1272524, 7)
+Training set shape: (629145, 7)
+Validation set shape: (209715, 7)
+Testing set shape: (209715, 7)
 
 
 #============ AFTER PREPROCESSING ============#
@@ -94,12 +89,12 @@ Validation: 0
 Testing: 0
 
 Final dataset dimensions:
-X_train: (3817572, 7)
-y_train: (3817572,)
-X_val: (1272524, 7)
-y_val: (1272524,)
-X_test: (1272524, 7)
-y_test: (1272524,)
+X_train: (629145, 7)
+y_train: (629145,)
+X_val: (209715, 7)
+y_val: (209715,)
+X_test: (209715, 7)
+y_test: (209715,)
 
 Final feature data types:
 step               int64

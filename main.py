@@ -10,7 +10,7 @@ import pandas as pd
 import os
 
 
-X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(verbose=False)
+X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data(verbose=False, nrows=1_048_575)
 
 print("\n#============ ORIGINAL TRAINING DATA ============#\n")
 
@@ -163,9 +163,9 @@ dt_under_best_threshold, dt_under_best_f1 = tune_threshold(
     dt_under_best_model, X_val, y_val
 )
 
-print("\n#================================================#\n")
-print("\n#============ FINAL MODEL EVALUATION ============#\n")
-print("\n#================================================#\n")
+print("\n#============================================================#")
+print("#================== FINAL MODEL EVALUATION ==================#")
+print("#============================================================#\n")
 
 
 # FINAL MODEL EVALUATION
