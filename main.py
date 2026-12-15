@@ -13,7 +13,8 @@ import pandas as pd
 import os
 
 
-RESULTS_DIR = "results/final"
+RESULTS_DIR = "results"
+TARGET_RECALL = 0.50
 
 os.makedirs(f"{RESULTS_DIR}/predictions", exist_ok=True)
 
@@ -49,7 +50,6 @@ selected_models = []
 tuning_results = []
 best_configurations = []
 threshold_results = []
-validation_curves = []
 
 for model_name, tune_model in algorithms:
 
@@ -62,7 +62,7 @@ for model_name, tune_model in algorithms:
         )
 
         print(f"Candidates evaluated: {len(results)}")
-        
+
         # Display all hyperparameter candidates
         candidate_df = pd.DataFrame(results)
 
@@ -124,42 +124,12 @@ for model_name, tune_model in algorithms:
             )
         )
 
-        validation_curves.append(
-            curve.assign(
-                model=model_name,
-                scenario=scenario
-            )
-        )
-
         selected_models.append(
             (model_name, scenario, model, curve)
         )
 
-
-# SAVE TRAINING AND VALIDATION RESULTS
-
-pd.DataFrame(tuning_results).to_csv(
-    f"{RESULTS_DIR}/hyperparameter_tuning.csv",
-    index=False
-)
-
-pd.DataFrame(best_configurations).to_csv(
-    f"{RESULTS_DIR}/best_configurations.csv",
-    index=False
-)
-
 threshold_df = pd.concat(
     threshold_results, ignore_index=True
-)
-
-threshold_df.to_csv(
-    f"{RESULTS_DIR}/threshold_analysis.csv",
-    index=False
-)
-
-pd.concat(validation_curves, ignore_index=True).to_csv(
-    f"{RESULTS_DIR}/validation_curves.csv",
-    index=False
 )
 
 
@@ -183,27 +153,6 @@ far_table.columns = [
 print(far_table.round(2).to_string())
 
 print("\nValues represent the minimum achievable FAR (%).")
-
-
-# SELECT A COMMON RECALL TARGET
-
-while True:
-
-    try:
-
-        target = int(input(
-            "\nSelect target recall (50, 60, 70, 80, 90): "
-        ))
-
-        if target in [50, 60, 70, 80, 90]:
-            break
-
-    except ValueError:
-        pass
-
-    print("Please enter a valid recall target.")
-
-TARGET_RECALL = target / 100
 
 print(f"\nSelected recall target: {TARGET_RECALL:.0%}")
 
@@ -232,12 +181,6 @@ for model_name, scenario, model, curve in selected_models:
     final_models.append(
         (model_name, scenario, model, optimized_threshold)
     )
-
-pd.DataFrame(threshold_selections).to_csv(
-    f"{RESULTS_DIR}/selected_thresholds.csv",
-    index=False
-)
-
 
 # FINAL TEST EVALUATION
 

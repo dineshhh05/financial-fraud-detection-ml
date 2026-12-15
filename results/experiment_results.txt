@@ -1,516 +1,180 @@
 
-#============ ORIGINAL TRAINING DATA ============#
-
-Class distribution:
-isFraud
-0    628460
-1       685
-Name: count, dtype: int64
-
-Class distribution (%):
-isFraud
-0    99.891122
-1     0.108878
-Name: proportion, dtype: float64
-
-Dataset shape:
-(629145, 7)
-
-#============ AFTER OVERSAMPLING ============#
-
-Class distribution:
-isFraud
-0    628460
-1     62846
-Name: count, dtype: int64
-
-Class distribution (%):
-isFraud
-0    90.909091
-1     9.090909
-Name: proportion, dtype: float64
-
-Dataset shape:
-(691306, 7)
-
-Sampling ratio:
-0.1
-
-#============ AFTER UNDERSAMPLING ============#
-
-Class distribution:
-isFraud
-0    6850
-1     685
-Name: count, dtype: int64
-
-Class distribution (%):
-isFraud
-0    90.909091
-1     9.090909
-Name: proportion, dtype: float64
-
-Dataset shape:
-(7535, 7)
-
-Sampling ratio:
-0.1
-
-#============ LOGISTIC REGRESSION - ORIGINAL DATA ============#
-
-Hyperparameter tuning:
-C = 0.01, Validation AP = 0.133009
-C = 0.1, Validation AP = 0.125051
-C = 1.0, Validation AP = 0.123993
-C = 10.0, Validation AP = 0.123627
-
-Best C: 0.01
-Best validation AP: 0.13300871275290416
-
-Classification threshold tuning:
-
-Best threshold: 0.10008000821673897
-Best validation F1 score: 0.19607843133488617
-
-#============ LOGISTIC REGRESSION - OVERSAMPLED DATA ============#
-
-Hyperparameter tuning:
-C = 0.01, Validation AP = 0.113848
-C = 0.1, Validation AP = 0.113211
-C = 1.0, Validation AP = 0.113078
-C = 10.0, Validation AP = 0.113078
-
-Best C: 0.01
-Best validation AP: 0.11384786931912443
-
-Classification threshold tuning:
-
-Best threshold: 0.934926837877983
-Best validation F1 score: 0.15862068962195242
-
-#============ LOGISTIC REGRESSION - UNDERSAMPLED DATA ============#
-
-Hyperparameter tuning:
-C = 0.01, Validation AP = 0.122068
-C = 0.1, Validation AP = 0.115438
-C = 1.0, Validation AP = 0.111142
-C = 10.0, Validation AP = 0.109971
-
-Best C: 0.01
-Best validation AP: 0.12206760071423303
-
-Classification threshold tuning:
-
-Best threshold: 0.8421867782720057
-Best validation F1 score: 0.17869415804206848
-
-#============ DECISION TREE - ORIGINAL DATA ============#
-
-Hyperparameter tuning:
-Depth: 5 | Leaf size: 1 | Validation AP: 0.491558 | Validation F1: 0.636905 | Training time: 0.36s
-Depth: 5 | Leaf size: 5 | Validation AP: 0.491019 | Validation F1: 0.635015 | Training time: 0.35s
-Depth: 5 | Leaf size: 20 | Validation AP: 0.485428 | Validation F1: 0.625000 | Training time: 0.35s
-Depth: 10 | Leaf size: 1 | Validation AP: 0.487074 | Validation F1: 0.625698 | Training time: 0.67s
-Depth: 10 | Leaf size: 5 | Validation AP: 0.531200 | Validation F1: 0.640449 | Training time: 0.67s
-Depth: 10 | Leaf size: 20 | Validation AP: 0.535170 | Validation F1: 0.630058 | Training time: 0.65s
-Depth: 15 | Leaf size: 1 | Validation AP: 0.410902 | Validation F1: 0.602532 | Training time: 0.83s
-Depth: 15 | Leaf size: 5 | Validation AP: 0.535710 | Validation F1: 0.642458 | Training time: 0.85s
-Depth: 15 | Leaf size: 20 | Validation AP: 0.540357 | Validation F1: 0.630058 | Training time: 0.77s
-Depth: 20 | Leaf size: 1 | Validation AP: 0.362939 | Validation F1: 0.591549 | Training time: 0.92s
-Depth: 20 | Leaf size: 5 | Validation AP: 0.543696 | Validation F1: 0.659280 | Training time: 0.93s
-Depth: 20 | Leaf size: 20 | Validation AP: 0.546724 | Validation F1: 0.630058 | Training time: 0.85s
-
-Best hyperparameters: {'max_depth': 20, 'min_samples_leaf': 20}
-Best validation AP: 0.546723838737429
-Best model training time: 0.853103166911751
-
-Classification threshold tuning:
-
-Best threshold: 0.3
-Best validation F1 score: 0.635869565170382
-
-#============ DECISION TREE - OVERSAMPLED DATA ============#
-
-Hyperparameter tuning:
-Depth: 5 | Leaf size: 1 | Validation AP: 0.517625 | Validation F1: 0.353933 | Training time: 0.38s
-Depth: 5 | Leaf size: 5 | Validation AP: 0.517625 | Validation F1: 0.353933 | Training time: 0.38s
-Depth: 5 | Leaf size: 20 | Validation AP: 0.517312 | Validation F1: 0.352941 | Training time: 0.38s
-Depth: 10 | Leaf size: 1 | Validation AP: 0.495579 | Validation F1: 0.315917 | Training time: 0.55s
-Depth: 10 | Leaf size: 5 | Validation AP: 0.495873 | Validation F1: 0.313487 | Training time: 0.55s
-Depth: 10 | Leaf size: 20 | Validation AP: 0.491995 | Validation F1: 0.311841 | Training time: 0.56s
-Depth: 15 | Leaf size: 1 | Validation AP: 0.372957 | Validation F1: 0.291196 | Training time: 0.67s
-Depth: 15 | Leaf size: 5 | Validation AP: 0.390812 | Validation F1: 0.292952 | Training time: 0.68s
-Depth: 15 | Leaf size: 20 | Validation AP: 0.418973 | Validation F1: 0.265287 | Training time: 0.66s
-Depth: 20 | Leaf size: 1 | Validation AP: 0.334643 | Validation F1: 0.513131 | Training time: 0.73s
-Depth: 20 | Leaf size: 5 | Validation AP: 0.342965 | Validation F1: 0.499033 | Training time: 0.72s
-Depth: 20 | Leaf size: 20 | Validation AP: 0.370148 | Validation F1: 0.380556 | Training time: 0.71s
-
-Best hyperparameters: {'max_depth': 5, 'min_samples_leaf': 1}
-Best validation AP: 0.517624788775381
-Best model training time: 0.3826986667700112
-
-Classification threshold tuning:
-
-Best threshold: 0.997275204359673
-Best validation F1 score: 0.6290801186508078
-
-#============ DECISION TREE - UNDERSAMPLED DATA ============#
-
-Hyperparameter tuning:
-Depth: 5 | Leaf size: 1 | Validation AP: 0.173226 | Validation F1: 0.255699 | Training time: 0.00s
-Depth: 5 | Leaf size: 5 | Validation AP: 0.374835 | Validation F1: 0.306569 | Training time: 0.00s
-Depth: 5 | Leaf size: 20 | Validation AP: 0.390138 | Validation F1: 0.181946 | Training time: 0.00s
-Depth: 10 | Leaf size: 1 | Validation AP: 0.064129 | Validation F1: 0.109200 | Training time: 0.01s
-Depth: 10 | Leaf size: 5 | Validation AP: 0.323057 | Validation F1: 0.106854 | Training time: 0.01s
-Depth: 10 | Leaf size: 20 | Validation AP: 0.350456 | Validation F1: 0.143066 | Training time: 0.01s
-Depth: 15 | Leaf size: 1 | Validation AP: 0.032244 | Validation F1: 0.083311 | Training time: 0.01s
-Depth: 15 | Leaf size: 5 | Validation AP: 0.317390 | Validation F1: 0.102764 | Training time: 0.01s
-Depth: 15 | Leaf size: 20 | Validation AP: 0.351031 | Validation F1: 0.143066 | Training time: 0.01s
-Depth: 20 | Leaf size: 1 | Validation AP: 0.021042 | Validation F1: 0.056394 | Training time: 0.01s
-Depth: 20 | Leaf size: 5 | Validation AP: 0.316657 | Validation F1: 0.098966 | Training time: 0.01s
-Depth: 20 | Leaf size: 20 | Validation AP: 0.350938 | Validation F1: 0.143066 | Training time: 0.01s
-
-Best hyperparameters: {'max_depth': 5, 'min_samples_leaf': 20}
-Best validation AP: 0.39013792380002194
-Best model training time: 0.0039720418862998486
-
-Classification threshold tuning:
-
-Best threshold: 1.0
-Best validation F1 score: 0.5722222221759276
-
-#============================================================#
-#================== FINAL MODEL EVALUATION ==================#
-#============================================================#
-
-
-#============================================================#
-Model: Logistic Regression
-Scenario: Original
-Threshold Type: Default
-#============================================================#
-
-Classification threshold: 0.5
-
-Confusion Matrix:
-[[209481      6]
- [   211     17]]
-
-True Negatives: 209481
-False Positives: 6
-False Negatives: 211
-True Positives: 17
-
-Accuracy: 0.998965
-Recall: 0.074561
-Precision: 0.73913
-F1 Score: 0.135458
-False Negative Rate: 0.925439
-False Alert Rate: 0.26087
-Average Precision: 0.133173
-Specificity: 0.999971
-
-#============================================================#
-Model: Logistic Regression
-Scenario: Original
-Threshold Type: Optimized
-#============================================================#
-
-Classification threshold: 0.10008000821673897
-
-Confusion Matrix:
-[[209421     66]
- [   200     28]]
-
-True Negatives: 209421
-False Positives: 66
-False Negatives: 200
-True Positives: 28
-
-Accuracy: 0.998732
-Recall: 0.122807
-Precision: 0.297872
-F1 Score: 0.173913
-False Negative Rate: 0.877193
-False Alert Rate: 0.702128
-Average Precision: 0.133173
-Specificity: 0.999685
-
-#============================================================#
-Model: Logistic Regression
-Scenario: Oversampled
-Threshold Type: Default
-#============================================================#
-
-Classification threshold: 0.5
-
-Confusion Matrix:
-[[207264   2223]
- [   138     90]]
-
-True Negatives: 207264
-False Positives: 2223
-False Negatives: 138
-True Positives: 90
-
-Accuracy: 0.988742
-Recall: 0.394737
-Precision: 0.038911
-F1 Score: 0.070838
-False Negative Rate: 0.605263
-False Alert Rate: 0.961089
-Average Precision: 0.119437
-Specificity: 0.989388
-
-#============================================================#
-Model: Logistic Regression
-Scenario: Oversampled
-Threshold Type: Optimized
-#============================================================#
-
-Classification threshold: 0.934926837877983
-
-Confusion Matrix:
-[[209436     51]
- [   203     25]]
-
-True Negatives: 209436
-False Positives: 51
-False Negatives: 203
-True Positives: 25
-
-Accuracy: 0.998789
-Recall: 0.109649
-Precision: 0.328947
-F1 Score: 0.164474
-False Negative Rate: 0.890351
-False Alert Rate: 0.671053
-Average Precision: 0.119437
-Specificity: 0.999757
-
-#============================================================#
-Model: Logistic Regression
-Scenario: Undersampled
-Threshold Type: Default
-#============================================================#
-
-Classification threshold: 0.5
-
-Confusion Matrix:
-[[208295   1192]
- [   163     65]]
-
-True Negatives: 208295
-False Positives: 1192
-False Negatives: 163
-True Positives: 65
-
-Accuracy: 0.993539
-Recall: 0.285088
-Precision: 0.05171
-F1 Score: 0.087542
-False Negative Rate: 0.714912
-False Alert Rate: 0.94829
-Average Precision: 0.12595
-Specificity: 0.99431
-
-#============================================================#
-Model: Logistic Regression
-Scenario: Undersampled
-Threshold Type: Optimized
-#============================================================#
-
-Classification threshold: 0.8421867782720057
-
-Confusion Matrix:
-[[209431     56]
- [   202     26]]
-
-True Negatives: 209431
-False Positives: 56
-False Negatives: 202
-True Positives: 26
-
-Accuracy: 0.99877
-Recall: 0.114035
-Precision: 0.317073
-F1 Score: 0.167742
-False Negative Rate: 0.885965
-False Alert Rate: 0.682927
-Average Precision: 0.12595
-Specificity: 0.999733
-
-#============================================================#
-Model: Decision Tree
-Scenario: Original
-Threshold Type: Default
-#============================================================#
-
-Classification threshold: 0.5
-
-Confusion Matrix:
-[[209481      6]
- [   107    121]]
-
-True Negatives: 209481
-False Positives: 6
-False Negatives: 107
-True Positives: 121
-
-Accuracy: 0.999461
-Recall: 0.530702
-Precision: 0.952756
-F1 Score: 0.68169
-False Negative Rate: 0.469298
-False Alert Rate: 0.047244
-Average Precision: 0.603232
-Specificity: 0.999971
-
-#============================================================#
-Model: Decision Tree
-Scenario: Original
-Threshold Type: Optimized
-#============================================================#
-
-Classification threshold: 0.3
-
-Confusion Matrix:
-[[209467     20]
- [    98    130]]
-
-True Negatives: 209467
-False Positives: 20
-False Negatives: 98
-True Positives: 130
-
-Accuracy: 0.999437
-Recall: 0.570175
-Precision: 0.866667
-F1 Score: 0.687831
-False Negative Rate: 0.429825
-False Alert Rate: 0.133333
-Average Precision: 0.603232
-Specificity: 0.999905
-
-#============================================================#
-Model: Decision Tree
-Scenario: Oversampled
-Threshold Type: Default
-#============================================================#
-
-Classification threshold: 0.5
-
-Confusion Matrix:
-[[209157    330]
- [    92    136]]
-
-True Negatives: 209157
-False Positives: 330
-False Negatives: 92
-True Positives: 136
-
-Accuracy: 0.997988
-Recall: 0.596491
-Precision: 0.291845
-F1 Score: 0.391931
-False Negative Rate: 0.403509
-False Alert Rate: 0.708155
-Average Precision: 0.552759
-Specificity: 0.998425
-
-#============================================================#
-Model: Decision Tree
-Scenario: Oversampled
-Threshold Type: Optimized
-#============================================================#
-
-Classification threshold: 0.997275204359673
-
-Confusion Matrix:
-[[209484      3]
- [   116    112]]
-
-True Negatives: 209484
-False Positives: 3
-False Negatives: 116
-True Positives: 112
-
-Accuracy: 0.999433
-Recall: 0.491228
-Precision: 0.973913
-F1 Score: 0.653061
-False Negative Rate: 0.508772
-False Alert Rate: 0.026087
-Average Precision: 0.552759
-Specificity: 0.999986
-
-#============================================================#
-Model: Decision Tree
-Scenario: Undersampled
-Threshold Type: Default
-#============================================================#
-
-Classification threshold: 0.5
-
-Confusion Matrix:
-[[208422   1065]
- [    84    144]]
-
-True Negatives: 208422
-False Positives: 1065
-False Negatives: 84
-True Positives: 144
-
-Accuracy: 0.994521
-Recall: 0.631579
-Precision: 0.119107
-F1 Score: 0.200418
-False Negative Rate: 0.368421
-False Alert Rate: 0.880893
-Average Precision: 0.420102
-Specificity: 0.994916
-
-#============================================================#
-Model: Decision Tree
-Scenario: Undersampled
-Threshold Type: Optimized
-#============================================================#
-
-Classification threshold: 1.0
-
-Confusion Matrix:
-[[209461     26]
- [   125    103]]
-
-True Negatives: 209461
-False Positives: 26
-False Negatives: 125
-True Positives: 103
-
-Accuracy: 0.99928
-Recall: 0.451754
-Precision: 0.79845
-F1 Score: 0.577031
-False Negative Rate: 0.548246
-False Alert Rate: 0.20155
-Average Precision: 0.420102
-Specificity: 0.999876
-
-============================================================
-FINAL EVALUATION RESULTS
-============================================================
-              model     scenario threshold_type  threshold     TN   FP  FN  TP  accuracy   recall  precision       f1  false_negative_rate  false_alert_rate  average_precision  specificity
-Logistic Regression     Original        Default   0.500000 209481    6 211  17  0.998965 0.074561   0.739130 0.135458             0.925439          0.260870           0.133173     0.999971
-Logistic Regression     Original      Optimized   0.100080 209421   66 200  28  0.998732 0.122807   0.297872 0.173913             0.877193          0.702128           0.133173     0.999685
-Logistic Regression  Oversampled        Default   0.500000 207264 2223 138  90  0.988742 0.394737   0.038911 0.070838             0.605263          0.961089           0.119437     0.989388
-Logistic Regression  Oversampled      Optimized   0.934927 209436   51 203  25  0.998789 0.109649   0.328947 0.164474             0.890351          0.671053           0.119437     0.999757
-Logistic Regression Undersampled        Default   0.500000 208295 1192 163  65  0.993539 0.285088   0.051710 0.087542             0.714912          0.948290           0.125950     0.994310
-Logistic Regression Undersampled      Optimized   0.842187 209431   56 202  26  0.998770 0.114035   0.317073 0.167742             0.885965          0.682927           0.125950     0.999733
-      Decision Tree     Original        Default   0.500000 209481    6 107 121  0.999461 0.530702   0.952756 0.681690             0.469298          0.047244           0.603232     0.999971
-      Decision Tree     Original      Optimized   0.300000 209467   20  98 130  0.999437 0.570175   0.866667 0.687831             0.429825          0.133333           0.603232     0.999905
-      Decision Tree  Oversampled        Default   0.500000 209157  330  92 136  0.997988 0.596491   0.291845 0.391931             0.403509          0.708155           0.552759     0.998425
-      Decision Tree  Oversampled      Optimized   0.997275 209484    3 116 112  0.999433 0.491228   0.973913 0.653061             0.508772          0.026087           0.552759     0.999986
-      Decision Tree Undersampled        Default   0.500000 208422 1065  84 144  0.994521 0.631579   0.119107 0.200418             0.368421          0.880893           0.420102     0.994916
-      Decision Tree Undersampled      Optimized   1.000000 209461   26 125 103  0.999280 0.451754   0.798450 0.577031             0.548246          0.201550           0.420102     0.999876
-
-Evaluation results saved successfully.
+========== Decision Tree | Original ==========
+Candidates evaluated: 12
+
+Hyperparameter comparison:
+ max_depth  min_samples_leaf  validation_ap  training_time selected
+        10                 5       0.554339       0.801534     BEST
+        10                20       0.544261       0.794208         
+        15                 5       0.542938       0.982464         
+        15                20       0.541960       0.943824         
+        20                20       0.534164       1.012855         
+        20                 5       0.532322       1.064578         
+        10                 1       0.525967       0.793385         
+         5                 5       0.489681       0.455596         
+         5                20       0.486591       0.454398         
+         5                 1       0.481821       0.463232         
+        15                 1       0.411221       0.959374         
+        20                 1       0.352734       1.103723         
+
+Selected configuration:
+max_depth: 10
+min_samples_leaf: 5
+validation_ap: 0.554339
+training_time: 0.8015s
+
+========== Decision Tree | Oversampled ==========
+Candidates evaluated: 12
+
+Hyperparameter comparison:
+ max_depth  min_samples_leaf  validation_ap  training_time selected
+        10                20       0.524722       0.610043     BEST
+        10                 1       0.521027       0.667153         
+        10                 5       0.515993       0.612403         
+         5                 5       0.502603       0.442804         
+         5                20       0.502451       0.443372         
+         5                 1       0.500501       0.429675         
+        15                 5       0.475006       0.790322         
+        15                20       0.468496       0.752358         
+        15                 1       0.460743       0.755529         
+        20                 5       0.405754       0.816358         
+        20                20       0.396108       0.801170         
+        20                 1       0.392290       0.818123         
+
+Selected configuration:
+max_depth: 10
+min_samples_leaf: 20
+validation_ap: 0.524722
+training_time: 0.6100s
+
+========== Decision Tree | Undersampled ==========
+Candidates evaluated: 12
+
+Hyperparameter comparison:
+ max_depth  min_samples_leaf  validation_ap  training_time selected
+         5                 5       0.406150       0.004579     BEST
+         5                20       0.385659       0.004463         
+        10                20       0.357659       0.006053         
+        15                20       0.357314       0.006877         
+        20                20       0.357120       0.007122         
+         5                 1       0.170844       0.004603         
+        10                 5       0.166225       0.006192         
+        15                 5       0.158792       0.007310         
+        20                 5       0.158141       0.007487         
+        10                 1       0.067700       0.006148         
+        15                 1       0.029050       0.007237         
+        20                 1       0.019698       0.007672         
+
+Selected configuration:
+max_depth: 5
+min_samples_leaf: 5
+validation_ap: 0.406150
+training_time: 0.0046s
+
+========== Random Forest | Original ==========
+Candidates evaluated: 12
+
+Hyperparameter comparison:
+ n_estimators  max_depth  min_samples_leaf  validation_ap  training_time selected
+           50       10.0                 5       0.605822       1.832133     BEST
+          100       10.0                 5       0.604563       3.517892         
+           50       10.0                20       0.595571       1.866363         
+          100       20.0                 5       0.595182       5.028257         
+          100       10.0                20       0.595095       3.776908         
+          100        NaN                20       0.593514       5.395889         
+          100       20.0                20       0.592782       5.170901         
+           50       20.0                 5       0.591932       2.466931         
+           50        NaN                20       0.590942       2.496463         
+           50       20.0                20       0.590003       2.457525         
+          100        NaN                 5       0.589898       5.429223         
+           50        NaN                 5       0.586802       2.548993         
+
+Selected configuration:
+n_estimators: 50
+max_depth: 10
+min_samples_leaf: 5
+validation_ap: 0.605822
+training_time: 1.8321s
+
+========== Random Forest | Oversampled ==========
+Candidates evaluated: 12
+
+Hyperparameter comparison:
+ n_estimators  max_depth  min_samples_leaf  validation_ap  training_time selected
+           50       10.0                20       0.572322       1.995496     BEST
+          100       10.0                20       0.571809       3.869712         
+           50       10.0                 5       0.568297       2.018324         
+          100       10.0                 5       0.567539       3.883663         
+          100       20.0                20       0.558776       5.232096         
+           50       20.0                20       0.554859       2.656181         
+          100        NaN                20       0.533622       5.396903         
+          100       20.0                 5       0.525631       5.285137         
+           50       20.0                 5       0.514623       2.659778         
+          100        NaN                 5       0.514317       5.390790         
+           50        NaN                20       0.509846       2.865950         
+           50        NaN                 5       0.480192       2.654286         
+
+Selected configuration:
+n_estimators: 50
+max_depth: 10
+min_samples_leaf: 20
+validation_ap: 0.572322
+training_time: 1.9955s
+
+========== Random Forest | Undersampled ==========
+Candidates evaluated: 12
+
+Hyperparameter comparison:
+ n_estimators  max_depth  min_samples_leaf  validation_ap  training_time selected
+          100       10.0                 5       0.537566       0.071905     BEST
+          100       20.0                 5       0.536075       0.069878         
+           50       20.0                20       0.534499       0.042972         
+           50       20.0                 5       0.534437       0.042039         
+          100        NaN                 5       0.532608       0.070229         
+           50        NaN                20       0.530835       0.039246         
+           50        NaN                 5       0.528102       0.042082         
+          100       20.0                20       0.523702       0.068237         
+          100        NaN                20       0.521863       0.070490         
+           50       10.0                 5       0.515636       0.043278         
+           50       10.0                20       0.508188       0.042573         
+          100       10.0                20       0.506902       0.071689         
+
+Selected configuration:
+n_estimators: 100
+max_depth: 10
+min_samples_leaf: 5
+validation_ap: 0.537566
+training_time: 0.0719s
+
+========== VALIDATION RECALL VS FAR ==========
+
+                            50% Recall  60% Recall  70% Recall  80% Recall  90% Recall
+model         scenario                                                                
+Decision Tree Original            7.26       87.09       96.82       98.95       99.76
+              Oversampled        14.60       67.76       97.07       99.05       99.76
+              Undersampled       66.76       91.73       95.88       98.98       99.89
+Random Forest Original            1.67       59.17       92.60       98.06       99.23
+              Oversampled        21.48       73.46       93.42       97.54       99.16
+              Undersampled       38.83       82.86       93.05       97.40       99.21
+
+Values represent the minimum achievable FAR (%).
+
+Selected recall target: 50%
+
+========== FINAL TEST RESULTS ==========
+
+        model     scenario  strategy  threshold  recall  precision    FAR     AP  TP   FP  FN
+Decision Tree     Original   Default     0.5000  0.5614     0.9481 0.0519 0.6144 128    7 100
+Decision Tree     Original Optimized     0.4444  0.5746     0.9225 0.0775 0.6144 131   11  97
+Decision Tree  Oversampled   Default     0.5000  0.6754     0.1654 0.8346 0.5608 154  777  74
+Decision Tree  Oversampled Optimized     0.9663  0.5482     0.8503 0.1497 0.5608 125   22 103
+Decision Tree Undersampled   Default     0.5000  0.6886     0.0876 0.9124 0.4499 157 1636  71
+Decision Tree Undersampled Optimized     0.8333  0.5526     0.3520 0.6480 0.4499 126  232 102
+Random Forest     Original   Default     0.5000  0.5351     1.0000 0.0000 0.6519 122    0 106
+Random Forest     Original Optimized     0.3214  0.5833     0.9638 0.0362 0.6519 133    5  95
+Random Forest  Oversampled   Default     0.5000  0.6579     0.2443 0.7557 0.6131 150  464  78
+Random Forest  Oversampled Optimized     0.8587  0.5570     0.7938 0.2062 0.6131 127   33 101
+Random Forest Undersampled   Default     0.5000  0.6974     0.1095 0.8905 0.5865 159 1293  69
+Random Forest Undersampled Optimized     0.8244  0.5395     0.6089 0.3911 0.5865 123   79 105
+
+All detailed results saved to results/

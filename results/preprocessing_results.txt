@@ -28,20 +28,20 @@ Dataset shape after removing columns:
 (1048575, 4)
 
 Input features:
-['step', 'type', 'amount']
+['step', 'type', 'amount', 'hour_of_day']
 
 Target variable:
 isFraud
 
-Shape of X: (1048575, 3)
+Shape of X: (1048575, 4)
 Shape of y: (1048575,)
 
 
 #============ AFTER SPLITTING ============#
 
-Training set shape: (629145, 3)
-Validation set shape: (209715, 3)
-Testing set shape: (209715, 3)
+Training set shape: (629145, 4)
+Validation set shape: (209715, 4)
+Testing set shape: (209715, 4)
 
 Training class distribution (%):
 isFraud
@@ -66,19 +66,19 @@ Name: proportion, dtype: float64
 
 
 Encoded feature names:
-['step', 'amount', 'type_CASH_IN', 'type_CASH_OUT', 'type_DEBIT', 'type_PAYMENT', 'type_TRANSFER']
+['step', 'amount', 'hour_of_day', 'type_CASH_IN', 'type_CASH_OUT', 'type_DEBIT', 'type_PAYMENT', 'type_TRANSFER']
 
 First five encoded records:
-        step     amount  type_CASH_IN  type_CASH_OUT  type_DEBIT  type_PAYMENT  type_TRANSFER
-638009    35  277802.60             0              1           0             0              0
-371790    17   49186.62             1              0           0             0              0
-288101    15    4988.14             0              0           0             1              0
-79835     10    5508.97             0              0           0             1              0
-585563    33  292665.07             1              0           0             0              0
+        step     amount  hour_of_day  type_CASH_IN  type_CASH_OUT  type_DEBIT  type_PAYMENT  type_TRANSFER
+638009    35  277802.60           11             0              1           0             0              0
+371790    17   49186.62           17             1              0           0             0              0
+288101    15    4988.14           15             0              0           0             1              0
+79835     10    5508.97           10             0              0           0             1              0
+585563    33  292665.07            9             1              0           0             0              0
 
-Training set shape: (629145, 7)
-Validation set shape: (209715, 7)
-Testing set shape: (209715, 7)
+Training set shape: (629145, 8)
+Validation set shape: (209715, 8)
+Testing set shape: (209715, 8)
 
 
 #============ AFTER PREPROCESSING ============#
@@ -89,16 +89,17 @@ Validation: 0
 Testing: 0
 
 Final dataset dimensions:
-X_train: (629145, 7)
+X_train: (629145, 8)
 y_train: (629145,)
-X_val: (209715, 7)
+X_val: (209715, 8)
 y_val: (209715,)
-X_test: (209715, 7)
+X_test: (209715, 8)
 y_test: (209715,)
 
 Final feature data types:
 step               int64
 amount           float64
+hour_of_day        int64
 type_CASH_IN        int8
 type_CASH_OUT       int8
 type_DEBIT          int8
