@@ -62,9 +62,39 @@ for model_name, tune_model in algorithms:
         )
 
         print(f"Candidates evaluated: {len(results)}")
+        
+        # Display all hyperparameter candidates
+        candidate_df = pd.DataFrame(results)
+
+        # Mark the selected candidate
+        candidate_df["selected"] = [
+            "BEST" if result is best_result else ""
+            for result in results
+        ]
+
+        # Sort candidates by validation AP
+        candidate_df = candidate_df.sort_values(
+            by="validation_ap",
+            ascending=False,
+            kind="stable"
+        )
+
+        print("\nHyperparameter comparison:")
+        print(candidate_df.round(6).to_string(index=False))
+
+        # Display selected configuration
+        print("\nSelected configuration:")
 
         for key, value in best_result.items():
-            print(f"{key}: {value}")
+
+            if key == "validation_ap":
+                print(f"{key}: {value:.6f}")
+
+            elif key == "training_time":
+                print(f"{key}: {value:.4f}s")
+
+            else:
+                print(f"{key}: {value}")
 
         best_configurations.append({
             "model": model_name,
