@@ -4,147 +4,147 @@ Candidates evaluated: 12
 
 Hyperparameter comparison:
  max_depth  min_samples_leaf  validation_ap  training_time selected
-        10                 5       0.554339       0.801534     BEST
-        10                20       0.544261       0.794208         
-        15                 5       0.542938       0.982464         
-        15                20       0.541960       0.943824         
-        20                20       0.534164       1.012855         
-        20                 5       0.532322       1.064578         
-        10                 1       0.525967       0.793385         
-         5                 5       0.489681       0.455596         
-         5                20       0.486591       0.454398         
-         5                 1       0.481821       0.463232         
-        15                 1       0.411221       0.959374         
-        20                 1       0.352734       1.103723         
+        10                 5       0.554339       0.761905     BEST
+        10                20       0.544261       0.711776         
+        15                 5       0.542938       0.907468         
+        15                20       0.541960       0.858781         
+        20                20       0.534164       0.951294         
+        20                 5       0.532322       0.997416         
+        10                 1       0.525967       0.751700         
+         5                 5       0.489681       0.432919         
+         5                20       0.486591       0.426242         
+         5                 1       0.481821       0.446188         
+        15                 1       0.411221       0.872071         
+        20                 1       0.352734       1.027439         
 
 Selected configuration:
 max_depth: 10
 min_samples_leaf: 5
 validation_ap: 0.554339
-training_time: 0.8015s
+training_time: 0.7619s
 
 ========== Decision Tree | Oversampled ==========
 Candidates evaluated: 12
 
 Hyperparameter comparison:
  max_depth  min_samples_leaf  validation_ap  training_time selected
-        10                20       0.524722       0.610043     BEST
-        10                 1       0.521027       0.667153         
-        10                 5       0.515993       0.612403         
-         5                 5       0.502603       0.442804         
-         5                20       0.502451       0.443372         
-         5                 1       0.500501       0.429675         
-        15                 5       0.475006       0.790322         
-        15                20       0.468496       0.752358         
-        15                 1       0.460743       0.755529         
-        20                 5       0.405754       0.816358         
-        20                20       0.396108       0.801170         
-        20                 1       0.392290       0.818123         
+        10                20       0.524722       0.601187     BEST
+        10                 1       0.521027       0.594689         
+        10                 5       0.515993       0.593194         
+         5                 5       0.502603       0.411974         
+         5                20       0.502451       0.415324         
+         5                 1       0.500501       0.416045         
+        15                 5       0.475006       0.721840         
+        15                20       0.468496       0.736020         
+        15                 1       0.460743       0.733960         
+        20                 5       0.405754       0.792834         
+        20                20       0.396108       0.780335         
+        20                 1       0.392290       0.818416         
 
 Selected configuration:
 max_depth: 10
 min_samples_leaf: 20
 validation_ap: 0.524722
-training_time: 0.6100s
+training_time: 0.6012s
 
 ========== Decision Tree | Undersampled ==========
 Candidates evaluated: 12
 
 Hyperparameter comparison:
  max_depth  min_samples_leaf  validation_ap  training_time selected
-         5                 5       0.406150       0.004579     BEST
-         5                20       0.385659       0.004463         
-        10                20       0.357659       0.006053         
-        15                20       0.357314       0.006877         
-        20                20       0.357120       0.007122         
-         5                 1       0.170844       0.004603         
-        10                 5       0.166225       0.006192         
-        15                 5       0.158792       0.007310         
-        20                 5       0.158141       0.007487         
-        10                 1       0.067700       0.006148         
-        15                 1       0.029050       0.007237         
-        20                 1       0.019698       0.007672         
+         5                 5       0.406150       0.004471     BEST
+         5                20       0.385659       0.004343         
+        10                20       0.357659       0.005756         
+        15                20       0.357314       0.006513         
+        20                20       0.357120       0.006933         
+         5                 1       0.170844       0.004411         
+        10                 5       0.166225       0.005809         
+        15                 5       0.158792       0.006838         
+        20                 5       0.158141       0.006951         
+        10                 1       0.067700       0.005713         
+        15                 1       0.029050       0.007752         
+        20                 1       0.019698       0.007457         
 
 Selected configuration:
 max_depth: 5
 min_samples_leaf: 5
 validation_ap: 0.406150
-training_time: 0.0046s
+training_time: 0.0045s
 
 ========== Random Forest | Original ==========
 Candidates evaluated: 12
 
 Hyperparameter comparison:
  n_estimators  max_depth  min_samples_leaf  validation_ap  training_time selected
-           50       10.0                 5       0.605822       1.832133     BEST
-          100       10.0                 5       0.604563       3.517892         
-           50       10.0                20       0.595571       1.866363         
-          100       20.0                 5       0.595182       5.028257         
-          100       10.0                20       0.595095       3.776908         
-          100        NaN                20       0.593514       5.395889         
-          100       20.0                20       0.592782       5.170901         
-           50       20.0                 5       0.591932       2.466931         
-           50        NaN                20       0.590942       2.496463         
-           50       20.0                20       0.590003       2.457525         
-          100        NaN                 5       0.589898       5.429223         
-           50        NaN                 5       0.586802       2.548993         
+           50       10.0                 5       0.605822       1.813267     BEST
+          100       10.0                 5       0.604563       3.480305         
+           50       10.0                20       0.595571       1.847910         
+          100       20.0                 5       0.595182       4.939489         
+          100       10.0                20       0.595095       3.651572         
+          100        NaN                20       0.593514       5.313087         
+          100       20.0                20       0.592782       5.059579         
+           50       20.0                 5       0.591932       2.476910         
+           50        NaN                20       0.590942       2.492767         
+           50       20.0                20       0.590003       2.453422         
+          100        NaN                 5       0.589898       5.045017         
+           50        NaN                 5       0.586802       2.555101         
 
 Selected configuration:
 n_estimators: 50
 max_depth: 10
 min_samples_leaf: 5
 validation_ap: 0.605822
-training_time: 1.8321s
+training_time: 1.8133s
 
 ========== Random Forest | Oversampled ==========
 Candidates evaluated: 12
 
 Hyperparameter comparison:
  n_estimators  max_depth  min_samples_leaf  validation_ap  training_time selected
-           50       10.0                20       0.572322       1.995496     BEST
-          100       10.0                20       0.571809       3.869712         
-           50       10.0                 5       0.568297       2.018324         
-          100       10.0                 5       0.567539       3.883663         
-          100       20.0                20       0.558776       5.232096         
-           50       20.0                20       0.554859       2.656181         
-          100        NaN                20       0.533622       5.396903         
-          100       20.0                 5       0.525631       5.285137         
-           50       20.0                 5       0.514623       2.659778         
-          100        NaN                 5       0.514317       5.390790         
-           50        NaN                20       0.509846       2.865950         
-           50        NaN                 5       0.480192       2.654286         
+           50       10.0                20       0.572322       1.966800     BEST
+          100       10.0                20       0.571809       3.831880         
+           50       10.0                 5       0.568297       2.003434         
+          100       10.0                 5       0.567539       3.793977         
+          100       20.0                20       0.558776       5.217124         
+           50       20.0                20       0.554859       2.656601         
+          100        NaN                20       0.533622       5.272732         
+          100       20.0                 5       0.525631       5.361384         
+           50       20.0                 5       0.514623       2.559699         
+          100        NaN                 5       0.514317       5.315129         
+           50        NaN                20       0.509846       2.691911         
+           50        NaN                 5       0.480192       2.624459         
 
 Selected configuration:
 n_estimators: 50
 max_depth: 10
 min_samples_leaf: 20
 validation_ap: 0.572322
-training_time: 1.9955s
+training_time: 1.9668s
 
 ========== Random Forest | Undersampled ==========
 Candidates evaluated: 12
 
 Hyperparameter comparison:
  n_estimators  max_depth  min_samples_leaf  validation_ap  training_time selected
-          100       10.0                 5       0.537566       0.071905     BEST
-          100       20.0                 5       0.536075       0.069878         
-           50       20.0                20       0.534499       0.042972         
-           50       20.0                 5       0.534437       0.042039         
-          100        NaN                 5       0.532608       0.070229         
-           50        NaN                20       0.530835       0.039246         
-           50        NaN                 5       0.528102       0.042082         
-          100       20.0                20       0.523702       0.068237         
-          100        NaN                20       0.521863       0.070490         
-           50       10.0                 5       0.515636       0.043278         
-           50       10.0                20       0.508188       0.042573         
-          100       10.0                20       0.506902       0.071689         
+          100       10.0                 5       0.537566       0.072380     BEST
+          100       20.0                 5       0.536075       0.071083         
+           50       20.0                20       0.534499       0.041334         
+           50       20.0                 5       0.534437       0.043407         
+          100        NaN                 5       0.532608       0.069311         
+           50        NaN                20       0.530835       0.042823         
+           50        NaN                 5       0.528102       0.041818         
+          100       20.0                20       0.523702       0.079654         
+          100        NaN                20       0.521863       0.072342         
+           50       10.0                 5       0.515636       0.044045         
+           50       10.0                20       0.508188       0.041425         
+          100       10.0                20       0.506902       0.073242         
 
 Selected configuration:
 n_estimators: 100
 max_depth: 10
 min_samples_leaf: 5
 validation_ap: 0.537566
-training_time: 0.0719s
+training_time: 0.0724s
 
 ========== VALIDATION RECALL VS FAR ==========
 
@@ -160,6 +160,16 @@ Random Forest Original            1.67       59.17       92.60       98.06      
 Values represent the minimum achievable FAR (%).
 
 Selected recall target: 50%
+
+========== SELECTED VALIDATION THRESHOLDS ==========
+
+        model     scenario  target_recall  feasible  threshold  precision   recall  false_alert_rate
+Decision Tree     Original            0.5      True   0.444444   0.927419 0.502183          0.072581
+Decision Tree  Oversampled            0.5      True   0.966292   0.854015 0.510917          0.145985
+Decision Tree Undersampled            0.5      True   0.833333   0.332370 0.502183          0.667630
+Random Forest     Original            0.5      True   0.321393   0.983333 0.515284          0.016667
+Random Forest  Oversampled            0.5      True   0.858701   0.785235 0.510917          0.214765
+Random Forest Undersampled            0.5      True   0.824445   0.611702 0.502183          0.388298
 
 ========== FINAL TEST RESULTS ==========
 

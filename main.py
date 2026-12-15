@@ -47,8 +47,6 @@ algorithms = [
 # MODEL TRAINING
 
 selected_models = []
-tuning_results = []
-best_configurations = []
 threshold_results = []
 
 for model_name, tune_model in algorithms:
@@ -95,20 +93,6 @@ for model_name, tune_model in algorithms:
 
             else:
                 print(f"{key}: {value}")
-
-        best_configurations.append({
-            "model": model_name,
-            "scenario": scenario,
-            **best_result
-        })
-
-        for result in results:
-
-            tuning_results.append({
-                "model": model_name,
-                "scenario": scenario,
-                **result
-            })
 
         # Analyze validation precision-recall curve
         y_val_prob = model.predict_proba(X_val)[:, 1]
@@ -181,6 +165,14 @@ for model_name, scenario, model, curve in selected_models:
     final_models.append(
         (model_name, scenario, model, optimized_threshold)
     )
+
+print("\n========== SELECTED VALIDATION THRESHOLDS ==========\n")
+
+print(
+    pd.DataFrame(threshold_selections)
+    .round(6)
+    .to_string(index=False)
+)
 
 # FINAL TEST EVALUATION
 

@@ -5,9 +5,6 @@ venv/
 # Original dataset
 data/*.csv
 
-# Generated prediction files
-results/predictions/*.csv
-
 # Python cache and compiled files
 __pycache__/
 *.pyc
