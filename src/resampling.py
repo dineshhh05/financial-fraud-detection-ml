@@ -24,3 +24,34 @@ def undersample_data(X_train, y_train):
     X_under, y_under = undersampler.fit_resample(X_train, y_train)
 
     return X_under, y_under
+
+# to print resampling_results.txt for analysis purpose
+if __name__ == "__main__":
+
+    from src.preprocessing import preprocess_data
+
+    X_train, X_val, X_test, y_train, y_val, y_test = preprocess_data()
+
+    X_over, y_over = oversample_data(X_train, y_train)
+    X_under, y_under = undersample_data(X_train, y_train)
+
+    scenarios = [
+        ("Original", X_train, y_train),
+        ("Oversampled", X_over, y_over),
+        ("Undersampled", X_under, y_under)
+    ]
+
+    for name, X, y in scenarios:
+
+        print(f"\n========== {name.upper()} ==========")
+
+        print("\nClass distribution:")
+        print(y.value_counts())
+
+        print("\nClass distribution (%):")
+        print(y.value_counts(normalize=True) * 100)
+
+        print("\nDataset shape:", X.shape)
+
+        print("\nFraud-to-legitimate ratio:")
+        print(y.value_counts()[1] / y.value_counts()[0])

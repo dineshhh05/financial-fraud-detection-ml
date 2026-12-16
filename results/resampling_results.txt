@@ -1,0 +1,57 @@
+
+========== ORIGINAL ==========
+
+Class distribution:
+isFraud
+0    628460
+1       685
+Name: count, dtype: int64
+
+Class distribution (%):
+isFraud
+0    99.891122
+1     0.108878
+Name: proportion, dtype: float64
+
+Dataset shape: (629145, 8)
+
+Fraud-to-legitimate ratio:
+0.0010899659485090539
+
+========== OVERSAMPLED ==========
+
+Class distribution:
+isFraud
+0    628460
+1     62846
+Name: count, dtype: int64
+
+Class distribution (%):
+isFraud
+0    90.909091
+1     9.090909
+Name: proportion, dtype: float64
+
+Dataset shape: (691306, 8)
+
+Fraud-to-legitimate ratio:
+0.1
+
+========== UNDERSAMPLED ==========
+
+Class distribution:
+isFraud
+0    6850
+1     685
+Name: count, dtype: int64
+
+Class distribution (%):
+isFraud
+0    90.909091
+1     9.090909
+Name: proportion, dtype: float64
+
+Dataset shape: (7535, 8)
+
+Fraud-to-legitimate ratio:
+0.1
